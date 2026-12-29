@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pause</title>
+<style>
+html,body{margin:0;background:#0e2a3b}
+
+button,input{font-family:inherit}
+[fill="#0e2a3b"]{fill:var(--bg)}[stroke="#0e2a3b"]{stroke:var(--bg)}[fill="#143648"]{fill:var(--card)}[stroke="#143648"]{stroke:var(--card)}[fill="#1d4456"]{fill:var(--line)}[stroke="#1d4456"]{stroke:var(--line)}[fill="#5ec8b5"]{fill:var(--acc)}[stroke="#5ec8b5"]{stroke:var(--acc)}[fill="#f4f1ea"]{fill:var(--ink)}[stroke="#f4f1ea"]{stroke:var(--ink)}[fill="#a9c7cf"]{fill:var(--mute)}[stroke="#a9c7cf"]{stroke:var(--mute)}
+@keyframes ring{from{stroke-dashoffset:1558}to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.ring{animation:ring 1.4s ease-out both}
+.late{animation:rise .7s .8s ease-out both}
+.breathe{transform-origin:120px 120px;animation:breathe 12s ease-in-out infinite}
+@keyframes breathe{0%{transform:scale(.4)}33%,50%{transform:scale(1)}100%{transform:scale(.4)}}
+.swingA,.swingB{transform-origin:120px 135px;animation:swing 1s ease-in-out infinite alternate}
+.swingB{animation-direction:alternate-reverse}
+.armA,.armB{transform-origin:120px 85px;animation:swing 1s ease-in-out infinite alternate}
+.armB{animation-direction:alternate-reverse}
+@keyframes swing{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+.road{animation:road 1s linear infinite}
+@keyframes road{to{stroke-dashoffset:40}}
+.hop{animation:hop .6s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-14px)}}
+.jackArmL,.jackArmR{transform-origin:120px 90px;animation:armL .6s ease-in-out infinite alternate}
+.jackArmR{animation-name:armR}
+@keyframes armL{to{transform:rotate(125deg)}}
+@keyframes armR{to{transform:rotate(-125deg)}}
+.jackLegL,.jackLegR{transform-origin:120px 140px;animation:legL .6s ease-in-out infinite alternate}
+.jackLegR{animation-name:legR}
+@keyframes legL{to{transform:rotate(25deg)}}
+@keyframes legR{to{transform:rotate(-25deg)}}
+.push{transform-origin:45px 183px;animation:push 1.2s ease-in-out infinite alternate}
+@keyframes push{to{transform:rotate(18deg)}}
+.elbow{transform-origin:158px 185px;animation:elbow 1.2s ease-in-out infinite alternate}
+@keyframes elbow{to{transform:scaleY(.4)}}
+.fill{transform-origin:120px 196px;animation:fill 4s ease-in-out infinite alternate}
+@keyframes fill{from{transform:scaleY(1)}to{transform:scaleY(.15)}}
+.squat{animation:squat 1s ease-in-out infinite alternate}
+@keyframes squat{to{transform:translateY(35px)}}
+.legs{transform-origin:120px 210px;animation:legs 1s ease-in-out infinite alternate}
+@keyframes legs{to{transform:scaleY(.56)}}
+.sway{animation:sway 2s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateY(-6px)}}
+.spin{transform-origin:45px 95px;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bend{transform-origin:120px 150px;animation:bend 2s ease-in-out infinite alternate}
+@keyframes bend{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.look{animation:look 2s ease-in-out infinite alternate}
+@keyframes look{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.ink{animation:ink 3s linear infinite}
+@keyframes ink{from{stroke-dashoffset:215}to{stroke-dashoffset:0}}
+.page{transform-origin:120px 120px;animation:page 2s ease-in-out infinite}
+@keyframes page{to{transform:scaleX(-1)}}
+.wave{animation:wave 1s ease-in-out infinite alternate}
+@keyframes wave{from{opacity:.2}to{opacity:1}}
+.sweep{transform-origin:120px 25px;animation:bend2 1s ease-in-out infinite alternate}
+@keyframes bend2{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.rain{animation:rain .8s linear infinite}
+@keyframes rain{to{stroke-dashoffset:-36}}
+@media (prefers-reduced-motion: reduce){.squat,.legs,.sway,.spin,.bend,.look,.ink,.page,.wave,.sweep,.rain,.ring,.late,.breathe,.swingA,.swingB,.armA,.armB,.road,.hop,.jackArmL,.jackArmR,.jackLegL,.jackLegR,.push,.elbow,.fill{animation:none}}
+.d{transform-origin:130px 130px}
+.turn{animation:turn 5s linear infinite}
+.back{animation:turn 8s linear infinite reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+.tick{animation:turn 60s steps(60) infinite}
+.beat{animation:beat 1.6s ease-out infinite}
+.late1{animation-delay:.8s}
+@keyframes beat{from{transform:scale(1);opacity:1}to{transform:scale(1.24);opacity:0}}
+.wave1{animation:slide 2s ease-in-out infinite alternate}
+.wave2{animation:slide 2.6s ease-in-out infinite alternate-reverse}
+@keyframes slide{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.breath{animation:breath 8s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(.82)}50%{transform:scale(1.02)}}
+.march{animation:march 3s linear infinite}
+@keyframes march{to{stroke-dashoffset:-600}}
+.rays{animation:rays 3s ease-in-out infinite alternate}
+@keyframes rays{from{transform:rotate(0deg) scale(.94)}to{transform:rotate(36deg) scale(1.02)}}
+.still *{animation:none!important}
+@media (prefers-reduced-motion: reduce){.turn,.back,.tick,.beat,.wave1,.wave2,.breath,.march,.rays{animation:none}}
+.bar{animation:bar 1.1s ease-in-out infinite alternate}
+@keyframes bar{from{opacity:.2;stroke-width:3px}to{opacity:1;stroke-width:8px}}
+.twinkle{animation:twinkle 1.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.05}to{opacity:1}}
+.swingArc{animation:swingArc 2s ease-in-out infinite alternate}
+@keyframes swingArc{from{transform:rotate(100deg)}to{transform:rotate(260deg)}}
+.steps8{animation:turn 2s steps(8) infinite}
+.petal{animation:petal 3s ease-in-out infinite}
+@keyframes petal{0%,100%{opacity:.2}50%{opacity:.8}}
+.flicker{animation:flicker 2.4s steps(1) infinite}
+@keyframes flicker{0%,100%{opacity:1}8%{opacity:.2}12%{opacity:1}55%{opacity:.4}60%{opacity:1}}
+.bead{animation:bead 2.4s linear infinite}
+@keyframes bead{0%{opacity:1}60%,100%{opacity:.12}}
+@media (prefers-reduced-motion: reduce){.bar,.twinkle,.swingArc,.steps8,.petal,.flicker,.bead{animation:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="screens">
+<div class="{{ rootClass }}" dir="{{ dir }}" style="{{ themeVars }}; width: 100%; height: 100dvh; padding-top: env(safe-area-inset-top); box-sizing: border-box; overflow: hidden; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; display: flex; flex-direction: column">
+
+<sc-if value="{{ isSplash }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px">
+<svg width="220" height="220" viewBox="140 140 744 744" aria-hidden="true">
+<circle cx="512" cy="512" r="320" fill="none" stroke="#1d4456" stroke-width="52"/>
+<circle class="ring" cx="512" cy="512" r="320" fill="none" stroke="#5ec8b5" stroke-width="52" stroke-linecap="round" stroke-dasharray="1558 2011" transform="rotate(-90 512 512)"/>
+<rect x="392" y="372" width="88" height="280" rx="44" fill="#f4f1ea"/>
+<rect x="544" y="372" width="88" height="280" rx="44" fill="#f4f1ea"/>
+</svg>
+<h1 class="late" style="margin: 0; font-size: 44px; letter-spacing: 2px">Pause</h1>
+<p class="late" style="margin: 0; font-size: 17px; color: var(--mute)">Take a breath. You're in control.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRules }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; padding: 56px 28px 40px">
+<p style="margin: 0; font-size: 15px; color: var(--acc); font-weight: 700">DISCIPLINE {{ ruleNumber }} OF 5</p>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<h2 style="margin: 0; font-size: 34px; line-height: 1.2">{{ ruleTitle }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: var(--mute)">{{ ruleText }}</p>
+</div>
+<button onClick="{{ nextRule }}" style="min-height: 56px; border: 0; border-radius: 28px; background: var(--acc); color: var(--bg); font-size: 18px; font-weight: 700">{{ ruleButton }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPermission }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 40px 28px; text-align: center">
+<h2 style="margin: 0; font-size: 32px">Allow notifications?</h2>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.6; color: var(--mute)">We will tell you every time you reach a new rank.</p>
+<button onClick="{{ allow }}" style="min-height: 56px; border: 0; border-radius: 28px; background: var(--acc); color: var(--bg); font-size: 18px; font-weight: 700">Allow notifications</button>
+<button onClick="{{ deny }}" style="min-height: 48px; border: 0; background: transparent; color: var(--mute); font-size: 16px">Not now</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSetup }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 28px 24px; min-height: 0; overflow-y: auto">
+<h2 style="margin: 0; font-size: 30px">{{ tr.startTimer }}</h2>
+<p style="margin: 0; font-size: 16px; color: var(--mute)">When did your clean streak begin?</p>
+<button onClick="{{ startNow }}" style="min-height: 60px; border: 0; border-radius: 16px; background: var(--acc); color: var(--bg); font-size: 18px; font-weight: 700">{{ tr.startNow }}</button>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; background: var(--card)">
+<h3 style="margin: 0; font-size: 18px">I already started earlier</h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{ useCalendar }}" aria-pressed="{{ isCalendar }}" style="min-height: 44px; border: 1px solid var(--acc); border-radius: 22px; background: {{ calTabBg }}; color: {{ calTabColor }}; font-size: 14px; font-weight: 700">{{ tr.calendar }}</button>
+<button onClick="{{ useDuration }}" aria-pressed="{{ isDuration }}" style="min-height: 44px; border: 1px solid var(--acc); border-radius: 22px; background: {{ durTabBg }}; color: {{ durTabColor }}; font-size: 14px; font-weight: 700">Duration</button>
+</div>
+<sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{ showDate }}" aria-pressed="{{ isDatePart }}" style="min-height: 48px; border: 0; border-radius: 12px; background: var(--bg); color: {{ dateColor }}; font-size: 14px; font-weight: 700">{{ dateLabel }}</button>
+<button onClick="{{ showTime }}" aria-pressed="{{ isTimePart }}" style="min-height: 48px; border: 0; border-radius: 12px; background: var(--bg); color: {{ timeColor }}; font-size: 14px; font-weight: 700">{{ timeLabel }}</button>
+</div>
+<sc-if value="{{ isDatePart }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button onClick="{{ prevYear }}" aria-label="Previous year" style="width: 40px; height: 44px; border: 0; background: transparent; color: var(--acc); font-size: 22px">&#171;</button>
+<button onClick="{{ prevMonth }}" aria-label="Previous month" style="width: 40px; height: 44px; border: 0; background: transparent; color: var(--acc); font-size: 24px">&#8249;</button>
+<span style="flex: 1; text-align: center; font-size: 16px; font-weight: 700">{{ monthLabel }}</span>
+<button onClick="{{ nextMonth }}" aria-label="Next month" style="width: 40px; height: 44px; border: 0; background: transparent; color: var(--acc); font-size: 24px">&#8250;</button>
+<button onClick="{{ nextYear }}" aria-label="Next year" style="width: 40px; height: 44px; border: 0; background: transparent; color: var(--acc); font-size: 22px">&#187;</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; font-size: 12px; color: var(--mute)"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{ cells }}" as="cell" hint-placeholder-count="35">
+<button onClick="{{ cell.pick }}" disabled="{{ cell.off }}" aria-label="{{ cell.aria }}" style="height: 38px; padding: 0; border: 0; border-radius: 19px; background: {{ cell.bg }}; color: {{ cell.color }}; font-size: 14px">{{ cell.label }}</button>
+</sc-for>
+</div>
+<p style="margin: 0; text-align: center; font-size: 14px; color: var(--acc)">{{ pickedText }}</p>
+</div>
+</sc-if>
+<sc-if value="{{ isTimePart }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="display: flex; gap: 8px">
+<button onClick="{{ pickHours }}" aria-label="Set hour" style="min-width: 56px; min-height: 48px; border: 0; border-radius: 10px; background: {{ hourBg }}; color: {{ hourColor }}; font-size: 24px; font-weight: 700">{{ hourText }}</button>
+<span style="align-self: center; font-size: 24px">:</span>
+<button onClick="{{ pickMinutes }}" aria-label="Set minute" style="min-width: 56px; min-height: 48px; border: 0; border-radius: 10px; background: {{ minBg }}; color: {{ minColor }}; font-size: 24px; font-weight: 700">{{ minText }}</button>
+<button onClick="{{ toggleHalf }}" aria-label="Switch AM or PM" style="min-width: 56px; min-height: 48px; border: 1px solid var(--acc); border-radius: 10px; background: transparent; color: var(--ink); font-size: 16px; font-weight: 700">{{ half }}</button>
+</div>
+<div style="position: relative; width: 240px; height: 240px; border-radius: 120px; background: var(--bg)">
+<svg width="240" height="240" viewBox="0 0 240 240" aria-hidden="true">
+<line x1="120" y1="120" x2="{{ handX }}" y2="{{ handY }}" stroke="#5ec8b5" stroke-width="3"/>
+<circle cx="120" cy="120" r="5" fill="#5ec8b5"/>
+</svg>
+<sc-for list="{{ face }}" as="mark" hint-placeholder-count="12">
+<button onClick="{{ mark.pick }}" aria-label="{{ mark.aria }}" style="position: absolute; left: {{ mark.left }}; top: {{ mark.top }}; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 20px; background: {{ mark.bg }}; color: {{ mark.color }}; font-size: 15px; font-weight: 600">{{ mark.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 8px">
+<button onClick="{{ minusMin }}" style="min-width: 96px; min-height: 44px; border: 1px solid #4a7384; border-radius: 22px; background: transparent; color: var(--ink); font-size: 14px">- 1 min</button>
+<button onClick="{{ plusMin }}" style="min-width: 96px; min-height: 44px; border: 1px solid #4a7384; border-radius: 22px; background: transparent; color: var(--ink); font-size: 14px">+ 1 min</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isDuration }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--mute)">Years<input type="number" min="0" inputmode="numeric" value="{{ years }}" onChange="{{ setYears }}" style="min-width: 0; height: 48px; border: 0; border-radius: 10px; padding: 0 10px; font-size: 18px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--mute)">Months<input type="number" min="0" inputmode="numeric" value="{{ months }}" onChange="{{ setMonths }}" style="min-width: 0; height: 48px; border: 0; border-radius: 10px; padding: 0 10px; font-size: 18px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--mute)">Days<input type="number" min="0" inputmode="numeric" value="{{ days }}" onChange="{{ setDays }}" style="min-width: 0; height: 48px; border: 0; border-radius: 10px; padding: 0 10px; font-size: 18px"></label>
+</div>
+</sc-if>
+<p role="alert" style="margin: 0; min-height: 20px; font-size: 14px; color: #ffc9a3">{{ error }}</p>
+<button onClick="{{ startEarlier }}" style="min-height: 52px; border: 2px solid var(--acc); border-radius: 26px; background: transparent; color: var(--ink); font-size: 17px; font-weight: 700">Continue from then</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 36px 24px 12px; overflow-y: auto">
+<div style="flex: none; display: flex; justify-content: space-between; align-items: center; gap: 10px" dir="ltr">
+<div style="display: flex; align-items: center; gap: 8px">
+<svg width="40" height="40" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#143648"/><circle cx="512" cy="512" r="320" fill="none" stroke="#5ec8b5" stroke-width="72" stroke-linecap="round" stroke-dasharray="1558 2011" transform="rotate(-90 512 512)"/><rect x="390" y="370" width="92" height="284" rx="46" fill="#f4f1ea"/><rect x="542" y="370" width="92" height="284" rx="46" fill="#f4f1ea"/></svg>
+<span style="font-size: 22px; font-weight: 700; letter-spacing: 1px">Pause</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button onClick="{{ openThemes }}" aria-label="Themes" style="min-width: 48px; height: 48px; border: 0; border-radius: 24px; background: var(--card); display: flex; align-items: center; justify-content: center; color: var(--acc)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c2 0 3-1 3-3 0-5-4-9-9-9Z"/><path d="M7.5 11h.01M10 7.5h.01M15 7.5h.01"/></svg></button>
+<button onClick="{{ openShare }}" aria-label="Share my progress" style="min-width: 48px; height: 48px; border: 0; border-radius: 24px; background: var(--card); display: flex; align-items: center; justify-content: center; color: var(--acc)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button>
+<button onClick="{{ openSettings }}" aria-label="Settings" style="min-width: 48px; height: 48px; border: 0; border-radius: 24px; background: var(--card); display: flex; align-items: center; justify-content: center; color: var(--acc)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button>
+</div>
+</div>
+<sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--ink); color: var(--bg)">
+<p style="flex: 1; margin: 0; font-size: 14px; line-height: 1.4">{{ notice }}</p>
+<button onClick="{{ closeNotice }}" style="min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--bg); font-size: 14px; font-weight: 700">OK</button>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 20px; background: var(--card)">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg width="76" height="76" viewBox="0 0 64 64" role="img" aria-label="Rank badge" style="flex: none"><path d="{{ badge.shape }}" fill="{{ badge.tint }}"/><path d="{{ badge.icon }}" transform="translate(14 14) scale(1.5)" fill="none" stroke="#0e2a3b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 14px; color: var(--acc); font-weight: 700">{{ tr.rank }} {{ rankNumber }} / 50</p>
+<h2 style="margin: 0; font-size: 26px; line-height: 1.15">{{ rankName }}</h2>
+</div>
+</div>
+<div style="height: 10px; border-radius: 5px; background: var(--bg)"><div style="height: 10px; border-radius: 5px; background: var(--acc); width: {{ progress }}"></div></div>
+<p style="margin: 0; font-size: 14px; color: var(--mute)">{{ nextText }}</p>
+<button onClick="{{ openRanks }}" style="min-height: 44px; border: 1px solid var(--acc); border-radius: 22px; background: transparent; color: var(--ink); font-size: 15px">{{ tr.allRanks }}</button>
+</div>
+<div style="flex: 1; min-height: 260px; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; width: 260px; height: 260px">
+<svg width="260" height="260" viewBox="0 0 260 260" aria-hidden="true">
+<sc-if value="{{ dial0 }}" hint-placeholder-val="{{ true }}"><circle class="" cx="130" cy="130" r="126" fill="none" stroke="#1d4456" stroke-width="7" stroke-dasharray="2 11.19" stroke-linecap="round" /><circle cx="130" cy="130" r="112" fill="#143648" stroke="#1d4456" stroke-width="12"/><circle cx="130" cy="130" r="112" fill="none" stroke="#5ec8b5" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{ secDash }}" transform="rotate(-90 130 130)"/></sc-if>
+<sc-if value="{{ dial1 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="" cx="130" cy="130" r="118" fill="none" stroke="#1d4456" stroke-width="2" stroke-linecap="round" /><g class="d turn" style="animation-duration: 6s"><circle cx="130" cy="12" r="11" fill="#5ec8b5"/></g><g class="d back" style="animation-duration: 10s"><circle cx="130" cy="248" r="6" fill="#f4f1ea"/></g></sc-if>
+<sc-if value="{{ dial2 }}" hint-placeholder-val="{{ false }}"><circle class="d beat" cx="130" cy="130" r="104" fill="none" stroke="#5ec8b5" stroke-width="4" stroke-linecap="round" /><circle class="d beat late1" cx="130" cy="130" r="104" fill="none" stroke="#5ec8b5" stroke-width="3" stroke-linecap="round" /><circle cx="130" cy="130" r="104" fill="#143648"/></sc-if>
+<sc-if value="{{ dial3 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="" cx="130" cy="130" r="118" fill="none" stroke="#1d4456" stroke-width="2" stroke-linecap="round" /><circle class="" cx="130" cy="130" r="70" fill="none" stroke="#1d4456" stroke-width="1" stroke-linecap="round" /><g class="d turn" style="animation-duration: 4s"><path d="M130 130L130 6A124 124 0 0 1 217 42Z" fill="#5ec8b5" opacity=".35"/><path d="M130 130L130 6" stroke="#5ec8b5" stroke-width="3"/></g></sc-if>
+<sc-if value="{{ dial4 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="" cx="130" cy="130" r="116" fill="none" stroke="#f4f1ea" stroke-width="10" stroke-dasharray="3 57.7" stroke-linecap="round" /><g class="d tick"><path d="M130 40L130 8" stroke="#5ec8b5" stroke-width="7" stroke-linecap="round"/></g></sc-if>
+<sc-if value="{{ dial5 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="d turn" cx="130" cy="130" r="122" fill="none" stroke="#5ec8b5" stroke-width="10" stroke-dasharray="14 11.5" stroke-linecap="round" /><circle class="d back" cx="130" cy="130" r="108" fill="none" stroke="#f4f1ea" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round" /></sc-if>
+<sc-if value="{{ dial6 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="" cx="130" cy="130" r="120" fill="none" stroke="#1d4456" stroke-width="6" stroke-linecap="round" /><path class="wave1" d="M50 196Q70 184 90 196T130 196T170 196T210 196" fill="none" stroke="#5ec8b5" stroke-width="5"/><path class="wave2" d="M70 214Q90 202 110 214T150 214T190 214" fill="none" stroke="#5ec8b5" stroke-width="3"/></sc-if>
+<sc-if value="{{ dial7 }}" hint-placeholder-val="{{ false }}"><circle class="d breath" cx="130" cy="130" r="126" fill="#1d4456"/><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="" cx="130" cy="130" r="104" fill="none" stroke="#5ec8b5" stroke-width="3" stroke-linecap="round" /></sc-if>
+<sc-if value="{{ dial8 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="d turn" cx="130" cy="130" r="118" fill="none" stroke="#5ec8b5" stroke-width="3" stroke-dasharray="180 800" stroke-dashoffset="180" stroke-linecap="round" opacity="0.3" style="animation-duration: 2.5s"/><circle class="d turn" cx="130" cy="130" r="118" fill="none" stroke="#5ec8b5" stroke-width="6" stroke-dasharray="100 800" stroke-dashoffset="100" stroke-linecap="round" opacity="0.55" style="animation-duration: 2.5s"/><circle class="d turn" cx="130" cy="130" r="118" fill="none" stroke="#5ec8b5" stroke-width="13" stroke-dasharray="20 800" stroke-dashoffset="20" stroke-linecap="round" opacity="1" style="animation-duration: 2.5s"/></sc-if>
+<sc-if value="{{ dial9 }}" hint-placeholder-val="{{ false }}"><path class="march" d="M130 4L239 67V193L130 256L21 193V67Z" fill="#143648" stroke="#5ec8b5" stroke-width="6" stroke-dasharray="18 12" stroke-linejoin="round"/></sc-if>
+<sc-if value="{{ dial10 }}" hint-placeholder-val="{{ false }}"><g transform="rotate(0 130 130)"><ellipse cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#1d4456" stroke-width="3"/><ellipse class="march" cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#5ec8b5" stroke-width="6" stroke-dasharray="10 590" stroke-linecap="round" style="animation-duration: 0.9s"/></g><g transform="rotate(60 130 130)"><ellipse cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#1d4456" stroke-width="3"/><ellipse class="march" cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#5ec8b5" stroke-width="6" stroke-dasharray="10 590" stroke-linecap="round" style="animation-duration: 1.3s"/></g><g transform="rotate(120 130 130)"><ellipse cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#1d4456" stroke-width="3"/><ellipse class="march" cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#5ec8b5" stroke-width="6" stroke-dasharray="10 590" stroke-linecap="round" style="animation-duration: 1.7s"/></g><circle cx="130" cy="130" r="92" fill="#143648" opacity=".9"/></sc-if>
+<sc-if value="{{ dial11 }}" hint-placeholder-val="{{ false }}"><circle class="d rays" cx="130" cy="130" r="116" fill="none" stroke="#5ec8b5" stroke-width="24" stroke-dasharray="6 30" stroke-linecap="round" /><circle cx="130" cy="130" r="104" fill="#143648"/></sc-if>
+<sc-if value="{{ dial12 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><g transform="rotate(0.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.00s"/></g><g transform="rotate(10.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.13s"/></g><g transform="rotate(20.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.26s"/></g><g transform="rotate(30.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.39s"/></g><g transform="rotate(40.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.52s"/></g><g transform="rotate(50.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.65s"/></g><g transform="rotate(60.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.78s"/></g><g transform="rotate(70.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.91s"/></g><g transform="rotate(80.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -1.04s"/></g><g transform="rotate(90.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.00s"/></g><g transform="rotate(100.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.13s"/></g><g transform="rotate(110.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.26s"/></g><g transform="rotate(120.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.39s"/></g><g transform="rotate(130.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.52s"/></g><g transform="rotate(140.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.65s"/></g><g transform="rotate(150.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.78s"/></g><g transform="rotate(160.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.91s"/></g><g transform="rotate(170.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -1.04s"/></g><g transform="rotate(180.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.00s"/></g><g transform="rotate(190.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.13s"/></g><g transform="rotate(200.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.26s"/></g><g transform="rotate(210.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.39s"/></g><g transform="rotate(220.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.52s"/></g><g transform="rotate(230.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.65s"/></g><g transform="rotate(240.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.78s"/></g><g transform="rotate(250.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.91s"/></g><g transform="rotate(260.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -1.04s"/></g><g transform="rotate(270.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.00s"/></g><g transform="rotate(280.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.13s"/></g><g transform="rotate(290.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.26s"/></g><g transform="rotate(300.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.39s"/></g><g transform="rotate(310.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.52s"/></g><g transform="rotate(320.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.65s"/></g><g transform="rotate(330.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.78s"/></g><g transform="rotate(340.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.91s"/></g><g transform="rotate(350.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -1.04s"/></g></sc-if>
+<sc-if value="{{ dial13 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><g transform="rotate(0.0 130 130)"><circle class="twinkle" cx="130" cy="10" r="4" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(25.714285714285715 130 130)"><circle class="twinkle" cx="130" cy="15" r="5" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(51.42857142857143 130 130)"><circle class="twinkle" cx="130" cy="20" r="6" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(77.14285714285714 130 130)"><circle class="twinkle" cx="130" cy="10" r="4" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(102.85714285714286 130 130)"><circle class="twinkle" cx="130" cy="15" r="5" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(128.57142857142858 130 130)"><circle class="twinkle" cx="130" cy="20" r="6" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(154.28571428571428 130 130)"><circle class="twinkle" cx="130" cy="10" r="4" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(180.0 130 130)"><circle class="twinkle" cx="130" cy="15" r="5" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(205.71428571428572 130 130)"><circle class="twinkle" cx="130" cy="20" r="6" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(231.42857142857142 130 130)"><circle class="twinkle" cx="130" cy="10" r="4" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(257.14285714285717 130 130)"><circle class="twinkle" cx="130" cy="15" r="5" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(282.85714285714283 130 130)"><circle class="twinkle" cx="130" cy="20" r="6" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(308.57142857142856 130 130)"><circle class="twinkle" cx="130" cy="10" r="4" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(334.2857142857143 130 130)"><circle class="twinkle" cx="130" cy="15" r="5" fill="#5ec8b5" style="animation-delay: -1.4s"/></g></sc-if>
+<sc-if value="{{ dial14 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><g class="d swingArc"><circle class="" cx="130" cy="130" r="116" fill="none" stroke="#5ec8b5" stroke-width="12" stroke-dasharray="180 800" stroke-linecap="round" transform="rotate(46 130 130)"/></g></sc-if>
+<sc-if value="{{ dial15 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="d steps8" cx="130" cy="130" r="116" fill="none" stroke="#5ec8b5" stroke-width="14" stroke-dasharray="46 45.1" stroke-linecap="round" /><circle class="" cx="130" cy="130" r="116" fill="none" stroke="#1d4456" stroke-width="14" stroke-dasharray="2 89.1" stroke-linecap="round" /></sc-if>
+<sc-if value="{{ dial16 }}" hint-placeholder-val="{{ false }}"><g transform="rotate(0.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -0.0s"/></g><g transform="rotate(36.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -0.3s"/></g><g transform="rotate(72.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -0.6s"/></g><g transform="rotate(108.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -0.9s"/></g><g transform="rotate(144.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -1.2s"/></g><g transform="rotate(180.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -1.5s"/></g><g transform="rotate(216.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -1.8s"/></g><g transform="rotate(252.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -2.1s"/></g><g transform="rotate(288.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -2.4s"/></g><g transform="rotate(324.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -2.7s"/></g><circle cx="130" cy="130" r="104" fill="#143648"/></sc-if>
+<sc-if value="{{ dial17 }}" hint-placeholder-val="{{ false }}"><rect class="march" x="12" y="12" width="236" height="236" rx="48" fill="#143648" stroke="#5ec8b5" stroke-width="7" stroke-dasharray="30 20"/></sc-if>
+<sc-if value="{{ dial18 }}" hint-placeholder-val="{{ false }}"><g class="d turn" style="animation-duration: 9s"><path d="M130 4L239 193H21Z" fill="none" stroke="#5ec8b5" stroke-width="5" stroke-linejoin="round"/></g><g class="d back" style="animation-duration: 9s"><path d="M130 256L21 67H239Z" fill="none" stroke="#1d4456" stroke-width="5" stroke-linejoin="round"/></g><circle cx="130" cy="130" r="90" fill="#143648"/></sc-if>
+<sc-if value="{{ dial19 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="flicker" cx="130" cy="130" r="112" fill="none" stroke="#5ec8b5" stroke-width="16" stroke-linecap="round" opacity=".35"/><circle class="flicker" cx="130" cy="130" r="122" fill="none" stroke="#5ec8b5" stroke-width="4" stroke-linecap="round" /></sc-if>
+<sc-if value="{{ dial20 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><g transform="rotate(0.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -2.4s"/></g><g transform="rotate(15.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -2.3s"/></g><g transform="rotate(30.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -2.2s"/></g><g transform="rotate(45.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -2.1s"/></g><g transform="rotate(60.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -2.0s"/></g><g transform="rotate(75.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.9s"/></g><g transform="rotate(90.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.8s"/></g><g transform="rotate(105.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.7s"/></g><g transform="rotate(120.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.6s"/></g><g transform="rotate(135.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.5s"/></g><g transform="rotate(150.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(165.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.3s"/></g><g transform="rotate(180.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.2s"/></g><g transform="rotate(195.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.1s"/></g><g transform="rotate(210.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.0s"/></g><g transform="rotate(225.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.9s"/></g><g transform="rotate(240.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.8s"/></g><g transform="rotate(255.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.7s"/></g><g transform="rotate(270.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.6s"/></g><g transform="rotate(285.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.5s"/></g><g transform="rotate(300.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.4s"/></g><g transform="rotate(315.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.3s"/></g><g transform="rotate(330.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.2s"/></g><g transform="rotate(345.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.1s"/></g></sc-if>
+<sc-if value="{{ dial21 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="d turn" cx="130" cy="130" r="114" fill="none" stroke="#5ec8b5" stroke-width="11" stroke-dasharray="130 228.2 130 228.2" stroke-linecap="round" /><circle class="d back" cx="130" cy="130" r="124" fill="none" stroke="#f4f1ea" stroke-width="4" stroke-dasharray="60 329.6 60 329.6" stroke-linecap="round" /></sc-if>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-variant-numeric: tabular-nums">
+<span style="font-size: 60px; font-weight: 700; line-height: 1">{{ dayCount }}</span>
+<span style="font-size: 13px; color: var(--mute); letter-spacing: 3px">{{ tr.daysClean }}</span>
+<span style="margin-top: 8px; font-size: 28px; font-weight: 600; color: var(--acc)">{{ timeText }}</span>
+<span style="font-size: 11px; color: var(--mute); letter-spacing: 2px">HRS : MIN : SEC</span>
+</div>
+</div>
+</div>
+<sc-if value="{{ confirming }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: var(--card)">
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Reset your timer to zero and go back to Rank 1?</p>
+<button onClick="{{ reset }}" style="min-height: 48px; border: 0; border-radius: 24px; background: #ffc9a3; color: #3a1c06; font-size: 16px; font-weight: 700">{{ tr.yesReset }}</button>
+<button onClick="{{ cancel }}" style="min-height: 44px; border: 0; background: transparent; color: var(--ink); font-size: 15px">{{ tr.cancel }}</button>
+</div>
+</sc-if>
+<sc-if value="{{ notConfirming }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ ask }}" style="min-height: 52px; border: 2px solid #ffc9a3; border-radius: 26px; background: transparent; color: #ffc9a3; font-size: 16px; font-weight: 700">{{ tr.relapsed }}</button>
+</sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); padding: 8px 8px 16px">
+<button aria-current="page" style="min-height: 48px; border: 0; background: transparent; color: var(--acc); font-size: 14px; font-weight: 700">{{ tr.timer }}</button>
+<button onClick="{{ goCalendar }}" style="min-height: 48px; border: 0; background: transparent; color: var(--ink); font-size: 14px">{{ tr.calendar }}</button>
+<button onClick="{{ goAdvice }}" style="min-height: 48px; border: 0; background: transparent; color: var(--ink); font-size: 14px">{{ tr.advice }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHistory }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 44px 24px 12px">
+<h2 style="margin: 0; font-size: 28px">{{ tr.myCalendar }}</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 16px; background: var(--card)"><span style="font-size: 32px; font-weight: 700; color: #5fd98a">{{ cleanTotal }}</span><span style="font-size: 13px; color: var(--mute)">{{ tr.cleanDays }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 16px; background: var(--card)"><span style="font-size: 32px; font-weight: 700; color: #ff8a80">{{ relapseTotal }}</span><span style="font-size: 13px; color: var(--mute)">{{ tr.relapseDays }}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: var(--card)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button onClick="{{ histPrev }}" aria-label="Previous month" style="width: 48px; height: 44px; border: 0; background: transparent; color: var(--acc); font-size: 26px">&#8249;</button>
+<span style="font-size: 17px; font-weight: 700">{{ histLabel }}</span>
+<button onClick="{{ histNext }}" aria-label="Next month" style="width: 48px; height: 44px; border: 0; background: transparent; color: var(--acc); font-size: 26px">&#8250;</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 12px; color: var(--mute)"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{ histCells }}" as="cell" hint-placeholder-count="35">
+<div title="{{ cell.title }}" style="height: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; background: {{ cell.bg }}; color: {{ cell.color }}; font-size: 14px; font-weight: 600; line-height: 1.1"><span>{{ cell.label }}</span><span style="font-size: 11px">{{ cell.mark }}</span></div>
+</sc-for>
+</div>
+</div>
+<p style="margin: 0; text-align: center; font-size: 14px; color: var(--mute)">Green ✓ = clean day. Red ✕ = relapse day.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); padding: 8px 8px 16px">
+<button onClick="{{ goTimer }}" style="min-height: 48px; border: 0; background: transparent; color: var(--ink); font-size: 14px">{{ tr.timer }}</button>
+<button aria-current="page" style="min-height: 48px; border: 0; background: transparent; color: var(--acc); font-size: 14px; font-weight: 700">{{ tr.calendar }}</button>
+<button onClick="{{ goAdvice }}" style="min-height: 48px; border: 0; background: transparent; color: var(--ink); font-size: 14px">{{ tr.advice }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAdvice }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 44px 24px 12px">
+<h2 style="margin: 0; font-size: 28px">{{ tr.advice }}</h2>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 20px; background: var(--card)">
+<h3 style="margin: 0; font-size: 20px">{{ tr.lostControl }}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--mute)">Do 3 short tasks. An urge rises and then fades. Stay busy until it passes.</p>
+<button onClick="{{ startTasks }}" style="min-height: 60px; border: 0; border-radius: 30px; background: var(--acc); color: var(--bg); font-size: 18px; font-weight: 700">{{ tr.helpNow }}</button>
+</div>
+<sc-for list="{{ tips }}" as="tip" hint-placeholder-count="4">
+<div style="padding: 16px; border-radius: 16px; background: var(--card)"><h3 style="margin: 0 0 6px; font-size: 16px; color: var(--acc)">{{ tip.title }}</h3><p style="margin: 0; font-size: 14px; line-height: 1.55">{{ tip.text }}</p></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); padding: 8px 8px 16px">
+<button onClick="{{ goTimer }}" style="min-height: 48px; border: 0; background: transparent; color: var(--ink); font-size: 14px">{{ tr.timer }}</button>
+<button onClick="{{ goCalendar }}" style="min-height: 48px; border: 0; background: transparent; color: var(--ink); font-size: 14px">{{ tr.calendar }}</button>
+<button aria-current="page" style="min-height: 48px; border: 0; background: transparent; color: var(--acc); font-size: 14px; font-weight: 700">{{ tr.advice }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTask }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 40px 28px 28px; text-align: center">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: var(--acc)">TASK {{ taskNumber }} OF 3</p>
+<h2 style="margin: 0; font-size: 28px">{{ taskTitle }}</h2>
+<p style="margin: 0; min-height: 48px; font-size: 16px; line-height: 1.5; color: var(--mute)">{{ taskText }}</p>
+<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center">
+<svg width="240" height="240" viewBox="0 0 240 240" aria-hidden="true" fill="none" stroke="#f4f1ea" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<sc-if value="{{ isBreathe }}" hint-placeholder-val="{{ true }}">
+<circle cx="120" cy="120" r="105" stroke="#1d4456" stroke-width="4"/>
+<circle class="breathe" cx="120" cy="120" r="100" fill="#5ec8b5" stroke="none"/>
+</sc-if>
+<sc-if value="{{ isWalk }}" hint-placeholder-val="{{ false }}">
+<circle cx="120" cy="50" r="18"/><path d="M120 75 L120 135"/>
+<path class="swingA" d="M120 135 L120 205"/><path class="swingB" d="M120 135 L120 205"/>
+<path class="armB" d="M120 85 L120 135"/><path class="armA" d="M120 85 L120 135"/>
+<path class="road" d="M20 220 L220 220" stroke="#5ec8b5" stroke-width="4" stroke-dasharray="20 20"/>
+</sc-if>
+<sc-if value="{{ isJacks }}" hint-placeholder-val="{{ false }}">
+<g class="hop"><circle cx="120" cy="55" r="18"/><path d="M120 78 L120 140"/>
+<path class="jackArmL" d="M120 90 L105 145"/><path class="jackArmR" d="M120 90 L135 145"/>
+<path class="jackLegL" d="M120 140 L112 210"/><path class="jackLegR" d="M120 140 L128 210"/></g>
+</sc-if>
+<sc-if value="{{ isPush }}" hint-placeholder-val="{{ false }}">
+<path d="M20 190 L220 190" stroke="#5ec8b5" stroke-width="4"/>
+<g class="push"><circle cx="185" cy="105" r="17"/><path d="M165 122 L45 183"/></g>
+<path class="elbow" d="M158 128 L158 185"/>
+</sc-if>
+<sc-if value="{{ isWater }}" hint-placeholder-val="{{ false }}">
+<rect class="fill" x="82" y="70" width="76" height="126" fill="#5ec8b5" stroke="none"/>
+<path d="M72 50 L82 200 L158 200 L168 50"/>
+</sc-if>
+<sc-if value="{{ isSquat }}" hint-placeholder-val="{{ false }}">
+<path d="M40 212 L200 212" stroke="#5ec8b5" stroke-width="4"/>
+<g class="squat"><circle cx="120" cy="45" r="18"/><path d="M120 68 L120 130 M120 82 L175 95"/></g>
+<path class="legs" d="M120 130 L150 170 L120 210"/>
+</sc-if>
+<sc-if value="{{ isPlank }}" hint-placeholder-val="{{ false }}">
+<path d="M20 180 L220 180" stroke="#5ec8b5" stroke-width="4"/>
+<g class="sway"><circle cx="190" cy="118" r="17"/><path d="M170 135 L45 168 M165 137 L165 174 L195 174"/></g>
+</sc-if>
+<sc-if value="{{ isArms }}" hint-placeholder-val="{{ false }}">
+<circle cx="120" cy="55" r="18"/><path d="M120 78 L120 150 L95 210 M120 150 L145 210 M55 95 L185 95"/>
+<circle class="spin" cx="45" cy="95" r="20" stroke="#5ec8b5" stroke-width="5" stroke-dasharray="30 14"/>
+<circle class="spin" cx="195" cy="95" r="20" stroke="#5ec8b5" stroke-width="5" stroke-dasharray="30 14" style="transform-origin: 195px 95px"/>
+</sc-if>
+<sc-if value="{{ isStretch }}" hint-placeholder-val="{{ false }}">
+<path d="M120 150 L95 215 M120 150 L145 215"/>
+<g class="bend"><circle cx="120" cy="70" r="18"/><path d="M120 92 L120 150 M120 100 L92 30 M120 100 L148 30"/></g>
+</sc-if>
+<sc-if value="{{ isEye }}" hint-placeholder-val="{{ false }}">
+<path d="M25 120 Q120 35 215 120 Q120 205 25 120 Z"/>
+<circle class="look" cx="120" cy="120" r="28" fill="#5ec8b5" stroke="none"/>
+</sc-if>
+<sc-if value="{{ isWrite }}" hint-placeholder-val="{{ false }}">
+<rect x="50" y="35" width="130" height="175" rx="10"/>
+<path class="ink" d="M75 80 L155 80 M75 115 L155 115 M75 150 L130 150" stroke="#5ec8b5" stroke-dasharray="215"/>
+</sc-if>
+<sc-if value="{{ isBook }}" hint-placeholder-val="{{ false }}">
+<path d="M120 70 Q75 45 30 65 L30 180 Q75 160 120 185 Q165 160 210 180 L210 65 Q165 45 120 70 L120 185"/>
+<path class="page" d="M120 70 Q150 55 190 68 L190 165 Q150 155 120 185 Z" fill="#5ec8b5" stroke="none"/>
+</sc-if>
+<sc-if value="{{ isCall }}" hint-placeholder-val="{{ false }}">
+<rect x="72" y="40" width="80" height="160" rx="16"/><path d="M100 178 L124 178"/>
+<path class="wave" d="M170 85 Q188 105 170 125 M188 65 Q222 105 188 145" stroke="#5ec8b5"/>
+</sc-if>
+<sc-if value="{{ isBroom }}" hint-placeholder-val="{{ false }}">
+<path d="M20 210 L220 210" stroke="#5ec8b5" stroke-width="4"/>
+<g class="sweep"><path d="M120 25 L120 150"/><path d="M95 150 L145 150 L165 200 L75 200 Z M105 170 L98 200 M135 170 L142 200"/></g>
+</sc-if>
+<sc-if value="{{ isShower }}" hint-placeholder-val="{{ false }}">
+<path d="M180 35 L180 30 Q120 15 120 55 M85 75 Q120 40 155 75 Z"/>
+<path class="rain" d="M90 90 L75 200 M120 90 L120 200 M150 90 L165 200" stroke="#5ec8b5" stroke-dasharray="14 22"/>
+</sc-if>
+<sc-if value="{{ isSun }}" hint-placeholder-val="{{ false }}">
+<circle cx="120" cy="120" r="45" fill="#ffc96b" stroke="none"/>
+<circle class="spin" cx="120" cy="120" r="80" stroke="#ffc96b" stroke-width="22" stroke-dasharray="10 52.8" style="transform-origin: 120px 120px"/>
+</sc-if>
+</svg>
+</div>
+<p style="margin: 0; font-size: 52px; font-weight: 700; font-variant-numeric: tabular-nums">{{ taskClock }}</p>
+<button onClick="{{ nextTask }}" style="align-self: stretch; min-height: 56px; border: 0; border-radius: 28px; background: {{ nextBg }}; color: {{ nextColor }}; font-size: 17px; font-weight: 700">{{ nextLabel }}</button>
+<button onClick="{{ goAdvice }}" style="min-height: 44px; border: 0; background: transparent; color: var(--mute); font-size: 15px">Stop</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTaskDone }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 40px 28px; text-align: center">
+<h2 style="margin: 0; font-size: 34px">You did it</h2>
+<p style="margin: 0 0 12px; font-size: 18px; line-height: 1.6; color: var(--mute)">You paused before acting. Is the urge still strong?</p>
+<button onClick="{{ goTimer }}" style="min-height: 56px; border: 0; border-radius: 28px; background: var(--acc); color: var(--bg); font-size: 18px; font-weight: 700">I feel better</button>
+<button onClick="{{ startTasks }}" style="min-height: 52px; border: 2px solid var(--acc); border-radius: 26px; background: transparent; color: var(--ink); font-size: 16px">Give me 3 more tasks</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isThemes }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 44px 24px 20px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 28px">{{ tr.themes }}</h2>
+<button onClick="{{ goTimer }}" style="min-height: 44px; min-width: 64px; border: 0; background: transparent; color: var(--acc); font-size: 16px; font-weight: 700">{{ tr.back }}</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{ showColors }}" aria-pressed="{{ isColors }}" style="min-height: 48px; border: 1px solid var(--acc); border-radius: 24px; background: {{ colorsBg }}; color: {{ colorsFg }}; font-size: 16px; font-weight: 700">Colors</button>
+<button onClick="{{ openDials }}" aria-pressed="{{ isDialTab }}" style="min-height: 48px; border: 1px solid var(--acc); border-radius: 24px; background: {{ dialsBg }}; color: {{ dialsFg }}; font-size: 16px; font-weight: 700">Dials</button>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{ isColors }}" hint-placeholder-val="{{ true }}">
+<div style="flex: none; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ themeGroups }}" as="group" hint-placeholder-count="2">
+<div style="flex: none; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 16px; color: var(--mute)">{{ group.title }}</h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ group.items }}" as="theme" hint-placeholder-count="4">
+<button onClick="{{ theme.pick }}" aria-pressed="{{ theme.on }}" style="min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 14px; border: 3px solid {{ theme.ring }}; border-radius: 16px; background: {{ theme.bg }}; color: {{ theme.ink }}; text-align: left; font-size: 15px; font-weight: 700">
+<span style="display: flex; gap: 6px"><span style="width: 22px; height: 22px; border-radius: 11px; background: {{ theme.acc }}"></span><span style="width: 22px; height: 22px; border-radius: 11px; background: {{ theme.line }}"></span></span>
+<span>{{ theme.label }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ isDialTab }}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; display: flex; flex-direction: column; gap: 14px">
+<svg width="170" height="170" viewBox="0 0 260 260" aria-hidden="true" style="align-self: center">
+<sc-if value="{{ dial0 }}" hint-placeholder-val="{{ true }}"><circle class="" cx="130" cy="130" r="126" fill="none" stroke="#1d4456" stroke-width="7" stroke-dasharray="2 11.19" stroke-linecap="round" /><circle cx="130" cy="130" r="112" fill="#143648" stroke="#1d4456" stroke-width="12"/><circle cx="130" cy="130" r="112" fill="none" stroke="#5ec8b5" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{ secDash }}" transform="rotate(-90 130 130)"/></sc-if>
+<sc-if value="{{ dial1 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="" cx="130" cy="130" r="118" fill="none" stroke="#1d4456" stroke-width="2" stroke-linecap="round" /><g class="d turn" style="animation-duration: 6s"><circle cx="130" cy="12" r="11" fill="#5ec8b5"/></g><g class="d back" style="animation-duration: 10s"><circle cx="130" cy="248" r="6" fill="#f4f1ea"/></g></sc-if>
+<sc-if value="{{ dial2 }}" hint-placeholder-val="{{ false }}"><circle class="d beat" cx="130" cy="130" r="104" fill="none" stroke="#5ec8b5" stroke-width="4" stroke-linecap="round" /><circle class="d beat late1" cx="130" cy="130" r="104" fill="none" stroke="#5ec8b5" stroke-width="3" stroke-linecap="round" /><circle cx="130" cy="130" r="104" fill="#143648"/></sc-if>
+<sc-if value="{{ dial3 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="" cx="130" cy="130" r="118" fill="none" stroke="#1d4456" stroke-width="2" stroke-linecap="round" /><circle class="" cx="130" cy="130" r="70" fill="none" stroke="#1d4456" stroke-width="1" stroke-linecap="round" /><g class="d turn" style="animation-duration: 4s"><path d="M130 130L130 6A124 124 0 0 1 217 42Z" fill="#5ec8b5" opacity=".35"/><path d="M130 130L130 6" stroke="#5ec8b5" stroke-width="3"/></g></sc-if>
+<sc-if value="{{ dial4 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="" cx="130" cy="130" r="116" fill="none" stroke="#f4f1ea" stroke-width="10" stroke-dasharray="3 57.7" stroke-linecap="round" /><g class="d tick"><path d="M130 40L130 8" stroke="#5ec8b5" stroke-width="7" stroke-linecap="round"/></g></sc-if>
+<sc-if value="{{ dial5 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="d turn" cx="130" cy="130" r="122" fill="none" stroke="#5ec8b5" stroke-width="10" stroke-dasharray="14 11.5" stroke-linecap="round" /><circle class="d back" cx="130" cy="130" r="108" fill="none" stroke="#f4f1ea" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round" /></sc-if>
+<sc-if value="{{ dial6 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="" cx="130" cy="130" r="120" fill="none" stroke="#1d4456" stroke-width="6" stroke-linecap="round" /><path class="wave1" d="M50 196Q70 184 90 196T130 196T170 196T210 196" fill="none" stroke="#5ec8b5" stroke-width="5"/><path class="wave2" d="M70 214Q90 202 110 214T150 214T190 214" fill="none" stroke="#5ec8b5" stroke-width="3"/></sc-if>
+<sc-if value="{{ dial7 }}" hint-placeholder-val="{{ false }}"><circle class="d breath" cx="130" cy="130" r="126" fill="#1d4456"/><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="" cx="130" cy="130" r="104" fill="none" stroke="#5ec8b5" stroke-width="3" stroke-linecap="round" /></sc-if>
+<sc-if value="{{ dial8 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="d turn" cx="130" cy="130" r="118" fill="none" stroke="#5ec8b5" stroke-width="3" stroke-dasharray="180 800" stroke-dashoffset="180" stroke-linecap="round" opacity="0.3" style="animation-duration: 2.5s"/><circle class="d turn" cx="130" cy="130" r="118" fill="none" stroke="#5ec8b5" stroke-width="6" stroke-dasharray="100 800" stroke-dashoffset="100" stroke-linecap="round" opacity="0.55" style="animation-duration: 2.5s"/><circle class="d turn" cx="130" cy="130" r="118" fill="none" stroke="#5ec8b5" stroke-width="13" stroke-dasharray="20 800" stroke-dashoffset="20" stroke-linecap="round" opacity="1" style="animation-duration: 2.5s"/></sc-if>
+<sc-if value="{{ dial9 }}" hint-placeholder-val="{{ false }}"><path class="march" d="M130 4L239 67V193L130 256L21 193V67Z" fill="#143648" stroke="#5ec8b5" stroke-width="6" stroke-dasharray="18 12" stroke-linejoin="round"/></sc-if>
+<sc-if value="{{ dial10 }}" hint-placeholder-val="{{ false }}"><g transform="rotate(0 130 130)"><ellipse cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#1d4456" stroke-width="3"/><ellipse class="march" cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#5ec8b5" stroke-width="6" stroke-dasharray="10 590" stroke-linecap="round" style="animation-duration: 0.9s"/></g><g transform="rotate(60 130 130)"><ellipse cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#1d4456" stroke-width="3"/><ellipse class="march" cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#5ec8b5" stroke-width="6" stroke-dasharray="10 590" stroke-linecap="round" style="animation-duration: 1.3s"/></g><g transform="rotate(120 130 130)"><ellipse cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#1d4456" stroke-width="3"/><ellipse class="march" cx="130" cy="130" rx="126" ry="62" fill="none" stroke="#5ec8b5" stroke-width="6" stroke-dasharray="10 590" stroke-linecap="round" style="animation-duration: 1.7s"/></g><circle cx="130" cy="130" r="92" fill="#143648" opacity=".9"/></sc-if>
+<sc-if value="{{ dial11 }}" hint-placeholder-val="{{ false }}"><circle class="d rays" cx="130" cy="130" r="116" fill="none" stroke="#5ec8b5" stroke-width="24" stroke-dasharray="6 30" stroke-linecap="round" /><circle cx="130" cy="130" r="104" fill="#143648"/></sc-if>
+<sc-if value="{{ dial12 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><g transform="rotate(0.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.00s"/></g><g transform="rotate(10.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.13s"/></g><g transform="rotate(20.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.26s"/></g><g transform="rotate(30.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.39s"/></g><g transform="rotate(40.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.52s"/></g><g transform="rotate(50.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.65s"/></g><g transform="rotate(60.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.78s"/></g><g transform="rotate(70.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.91s"/></g><g transform="rotate(80.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -1.04s"/></g><g transform="rotate(90.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.00s"/></g><g transform="rotate(100.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.13s"/></g><g transform="rotate(110.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.26s"/></g><g transform="rotate(120.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.39s"/></g><g transform="rotate(130.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.52s"/></g><g transform="rotate(140.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.65s"/></g><g transform="rotate(150.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.78s"/></g><g transform="rotate(160.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.91s"/></g><g transform="rotate(170.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -1.04s"/></g><g transform="rotate(180.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.00s"/></g><g transform="rotate(190.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.13s"/></g><g transform="rotate(200.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.26s"/></g><g transform="rotate(210.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.39s"/></g><g transform="rotate(220.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.52s"/></g><g transform="rotate(230.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.65s"/></g><g transform="rotate(240.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.78s"/></g><g transform="rotate(250.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.91s"/></g><g transform="rotate(260.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -1.04s"/></g><g transform="rotate(270.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.00s"/></g><g transform="rotate(280.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.13s"/></g><g transform="rotate(290.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.26s"/></g><g transform="rotate(300.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.39s"/></g><g transform="rotate(310.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.52s"/></g><g transform="rotate(320.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.65s"/></g><g transform="rotate(330.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.78s"/></g><g transform="rotate(340.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -0.91s"/></g><g transform="rotate(350.0 130 130)"><path class="bar" d="M130 22L130 8" stroke="#5ec8b5" stroke-width="6" stroke-linecap="round" style="animation-delay: -1.04s"/></g></sc-if>
+<sc-if value="{{ dial13 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><g transform="rotate(0.0 130 130)"><circle class="twinkle" cx="130" cy="10" r="4" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(25.714285714285715 130 130)"><circle class="twinkle" cx="130" cy="15" r="5" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(51.42857142857143 130 130)"><circle class="twinkle" cx="130" cy="20" r="6" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(77.14285714285714 130 130)"><circle class="twinkle" cx="130" cy="10" r="4" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(102.85714285714286 130 130)"><circle class="twinkle" cx="130" cy="15" r="5" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(128.57142857142858 130 130)"><circle class="twinkle" cx="130" cy="20" r="6" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(154.28571428571428 130 130)"><circle class="twinkle" cx="130" cy="10" r="4" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(180.0 130 130)"><circle class="twinkle" cx="130" cy="15" r="5" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(205.71428571428572 130 130)"><circle class="twinkle" cx="130" cy="20" r="6" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(231.42857142857142 130 130)"><circle class="twinkle" cx="130" cy="10" r="4" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(257.14285714285717 130 130)"><circle class="twinkle" cx="130" cy="15" r="5" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(282.85714285714283 130 130)"><circle class="twinkle" cx="130" cy="20" r="6" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(308.57142857142856 130 130)"><circle class="twinkle" cx="130" cy="10" r="4" fill="#5ec8b5" style="animation-delay: -0.0s"/></g><g transform="rotate(334.2857142857143 130 130)"><circle class="twinkle" cx="130" cy="15" r="5" fill="#5ec8b5" style="animation-delay: -1.4s"/></g></sc-if>
+<sc-if value="{{ dial14 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><g class="d swingArc"><circle class="" cx="130" cy="130" r="116" fill="none" stroke="#5ec8b5" stroke-width="12" stroke-dasharray="180 800" stroke-linecap="round" transform="rotate(46 130 130)"/></g></sc-if>
+<sc-if value="{{ dial15 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="d steps8" cx="130" cy="130" r="116" fill="none" stroke="#5ec8b5" stroke-width="14" stroke-dasharray="46 45.1" stroke-linecap="round" /><circle class="" cx="130" cy="130" r="116" fill="none" stroke="#1d4456" stroke-width="14" stroke-dasharray="2 89.1" stroke-linecap="round" /></sc-if>
+<sc-if value="{{ dial16 }}" hint-placeholder-val="{{ false }}"><g transform="rotate(0.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -0.0s"/></g><g transform="rotate(36.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -0.3s"/></g><g transform="rotate(72.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -0.6s"/></g><g transform="rotate(108.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -0.9s"/></g><g transform="rotate(144.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -1.2s"/></g><g transform="rotate(180.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -1.5s"/></g><g transform="rotate(216.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -1.8s"/></g><g transform="rotate(252.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -2.1s"/></g><g transform="rotate(288.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -2.4s"/></g><g transform="rotate(324.0 130 130)"><ellipse class="d petal" cx="130" cy="30" rx="18" ry="28" fill="#5ec8b5" opacity=".6" style="animation-delay: -2.7s"/></g><circle cx="130" cy="130" r="104" fill="#143648"/></sc-if>
+<sc-if value="{{ dial17 }}" hint-placeholder-val="{{ false }}"><rect class="march" x="12" y="12" width="236" height="236" rx="48" fill="#143648" stroke="#5ec8b5" stroke-width="7" stroke-dasharray="30 20"/></sc-if>
+<sc-if value="{{ dial18 }}" hint-placeholder-val="{{ false }}"><g class="d turn" style="animation-duration: 9s"><path d="M130 4L239 193H21Z" fill="none" stroke="#5ec8b5" stroke-width="5" stroke-linejoin="round"/></g><g class="d back" style="animation-duration: 9s"><path d="M130 256L21 67H239Z" fill="none" stroke="#1d4456" stroke-width="5" stroke-linejoin="round"/></g><circle cx="130" cy="130" r="90" fill="#143648"/></sc-if>
+<sc-if value="{{ dial19 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="flicker" cx="130" cy="130" r="112" fill="none" stroke="#5ec8b5" stroke-width="16" stroke-linecap="round" opacity=".35"/><circle class="flicker" cx="130" cy="130" r="122" fill="none" stroke="#5ec8b5" stroke-width="4" stroke-linecap="round" /></sc-if>
+<sc-if value="{{ dial20 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><g transform="rotate(0.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -2.4s"/></g><g transform="rotate(15.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -2.3s"/></g><g transform="rotate(30.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -2.2s"/></g><g transform="rotate(45.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -2.1s"/></g><g transform="rotate(60.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -2.0s"/></g><g transform="rotate(75.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.9s"/></g><g transform="rotate(90.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.8s"/></g><g transform="rotate(105.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.7s"/></g><g transform="rotate(120.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.6s"/></g><g transform="rotate(135.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.5s"/></g><g transform="rotate(150.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.4s"/></g><g transform="rotate(165.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.3s"/></g><g transform="rotate(180.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.2s"/></g><g transform="rotate(195.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.1s"/></g><g transform="rotate(210.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -1.0s"/></g><g transform="rotate(225.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.9s"/></g><g transform="rotate(240.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.8s"/></g><g transform="rotate(255.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.7s"/></g><g transform="rotate(270.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.6s"/></g><g transform="rotate(285.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.5s"/></g><g transform="rotate(300.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.4s"/></g><g transform="rotate(315.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.3s"/></g><g transform="rotate(330.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.2s"/></g><g transform="rotate(345.0 130 130)"><circle class="bead" cx="130" cy="14" r="8" fill="#5ec8b5" style="animation-delay: -0.1s"/></g></sc-if>
+<sc-if value="{{ dial21 }}" hint-placeholder-val="{{ false }}"><circle cx="130" cy="130" r="104" fill="#143648"/><circle class="d turn" cx="130" cy="130" r="114" fill="none" stroke="#5ec8b5" stroke-width="11" stroke-dasharray="130 228.2 130 228.2" stroke-linecap="round" /><circle class="d back" cx="130" cy="130" r="124" fill="none" stroke="#f4f1ea" stroke-width="4" stroke-dasharray="60 329.6 60 329.6" stroke-linecap="round" /></sc-if>
+</svg>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ dialList }}" as="dial" hint-placeholder-count="12">
+<button onClick="{{ dial.pick }}" aria-pressed="{{ dial.on }}" style="min-height: 48px; border: 2px solid {{ dial.ring }}; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 14px; font-weight: 700">{{ dial.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isShare }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 44px 24px 20px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 26px">{{ tr.shareProgress }}</h2>
+<button onClick="{{ goTimer }}" style="min-height: 44px; min-width: 64px; border: 0; background: transparent; color: var(--acc); font-size: 16px; font-weight: 700">{{ tr.back }}</button>
+</div>
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 22px; border-radius: 24px; border: 2px solid var(--acc); background: var(--card); text-align: center">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 4px; color: var(--acc)">PAUSE</p>
+<svg width="112" height="112" viewBox="0 0 64 64" aria-hidden="true"><path d="{{ badge.shape }}" fill="{{ badge.tint }}"/><path d="{{ badge.icon }}" transform="translate(14 14) scale(1.5)" fill="none" stroke="#10141c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 24px">{{ rankName }}</h3>
+<p style="margin: 0; font-size: 14px; color: var(--mute)">Rank {{ rankNumber }} of 50</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 64px; font-weight: 700; line-height: 1">{{ dayCount }}</span>
+<span style="font-size: 13px; letter-spacing: 3px; color: var(--mute)">DAY STREAK</span>
+</div>
+<div style="align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 14px; background: var(--bg)"><span style="font-size: 22px; font-weight: 700">{{ cleanTotal }}</span><span style="font-size: 12px; color: var(--mute)">{{ tr.cleanDays }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 14px; background: var(--bg)"><span style="font-size: 22px; font-weight: 700">{{ shareDate }}</span><span style="font-size: 12px; color: var(--mute)">Shared on</span></div>
+</div>
+</div>
+<button onClick="{{ doShare }}" style="flex: none; min-height: 56px; border: 0; border-radius: 28px; background: var(--acc); color: var(--bg); font-size: 18px; font-weight: 700">{{ tr.share }}</button>
+<button onClick="{{ download }}" style="flex: none; min-height: 52px; border: 2px solid var(--acc); border-radius: 26px; background: transparent; color: var(--ink); font-size: 16px; font-weight: 700">Download image</button>
+<p role="status" style="margin: 0; min-height: 20px; text-align: center; font-size: 14px; color: var(--mute)">{{ shareStatus }}</p>
+<sc-if value="{{ hasImage }}" hint-placeholder-val="{{ false }}">
+<img src="{{ image }}" alt="Your achievement card" style="flex: none; width: 100%; border-radius: 16px">
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 44px 24px 20px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 28px">{{ tr.settings }}</h2>
+<button onClick="{{ goTimer }}" style="min-height: 44px; min-width: 64px; border: 0; background: transparent; color: var(--acc); font-size: 16px; font-weight: 700">{{ tr.back }}</button>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px">
+<label style="flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 14px; background: var(--card); font-size: 15px">{{ tr.language }}<select value="{{ lang }}" onChange="{{ setLang }}" style="height: 44px; border: 0; border-radius: 10px; padding: 0 10px; font-size: 16px">
+<option value="en">English</option><option value="bn">বাংলা</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ur">اردو</option><option value="id">Indonesia</option><option value="de">Deutsch</option><option value="ja">日本語</option></select></label>
+<h3 style="margin: 8px 0 0; font-size: 14px; color: var(--mute)">Reminders</h3>
+<button onClick="{{ toggleNotify }}" aria-pressed="{{ allowed }}" style="flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left"><span>{{ tr.notifications }}</span><span style="color: var(--acc); font-weight: 700">{{ notifyText }}</span></button>
+<sc-if value="{{ isPhone }}">
+<button onClick="{{ testNotification }}" style="min-height: 52px; flex: none; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left">Send a test notification (5 seconds)</button>
+<button onClick="{{ openBattery }}" style="min-height: 52px; flex: none; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left">Stop battery saver delaying reminders</button>
+</sc-if>
+<button onClick="{{ toggleDaily }}" aria-pressed="{{ daily }}" style="flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left"><span>Daily check-in reminder</span><span style="color: var(--acc); font-weight: 700">{{ dailyText }}</span></button>
+<label style="flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 14px; background: var(--card); font-size: 15px">Reminder time<input type="time" value="{{ remindAt }}" onChange="{{ setRemindAt }}" style="height: 44px; border: 0; border-radius: 10px; padding: 0 10px; font-size: 16px"></label>
+<h3 style="margin: 8px 0 0; font-size: 14px; color: var(--mute)">Privacy</h3>
+<button onClick="{{ toggleDiscreet }}" aria-pressed="{{ discreet }}" style="flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left"><span>Hide app details in notifications</span><span style="color: var(--acc); font-weight: 700">{{ discreetText }}</span></button>
+<label style="flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 14px; background: var(--card); font-size: 15px">App lock PIN (4 digits)<input type="password" inputmode="numeric" maxlength="4" value="{{ pin }}" onChange="{{ setPin }}" style="width: 90px; height: 44px; border: 0; border-radius: 10px; padding: 0 10px; font-size: 16px"></label>
+<button onClick="{{ lockNow }}" style="flex: none; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left">Lock now</button>
+<p role="status" style="margin: 0; font-size: 13px; color: var(--mute)">{{ lockHint }}</p>
+<h3 style="margin: 8px 0 0; font-size: 14px; color: var(--mute)">Display</h3>
+<button onClick="{{ toggleMotion }}" aria-pressed="{{ motion }}" style="flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left"><span>Animations</span><span style="color: var(--acc); font-weight: 700">{{ motionText }}</span></button>
+<button onClick="{{ openDials }}" style="flex: none; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left">Dial style</button>
+<button onClick="{{ openThemes }}" style="flex: none; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left">{{ tr.themes }}</button>
+<h3 style="margin: 8px 0 0; font-size: 14px; color: var(--mute)">Help and about</h3>
+<button onClick="{{ replayRules }}" style="flex: none; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left">Read the discipline guide again</button>
+<button onClick="{{ goAdvice }}" style="flex: none; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left">{{ tr.helpNow }}</button>
+<p style="margin: 0; padding: 12px 16px; border-radius: 14px; background: var(--card); font-size: 14px; line-height: 1.5">Privacy: this prototype sends your data nowhere and forgets it when closed. Pause is a habit tool, not medical care. Version 0.1</p>
+<h3 style="margin: 8px 0 0; font-size: 14px; color: var(--mute)">Data</h3>
+<button onClick="{{ wipe }}" style="flex: none; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; text-align: left; color: #ff8a80">{{ wipeText }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 40px">
+<h2 style="margin: 0; font-size: 28px">Pause is locked</h2>
+<label style="display: flex; flex-direction: column; align-items: center; gap: 8px">Enter your PIN<input type="password" inputmode="numeric" maxlength="4" value="{{ entry }}" onChange="{{ tryPin }}" style="width: 160px; text-align: center; height: 44px; border: 0; border-radius: 10px; padding: 0 10px; font-size: 16px"></label>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSysNotify }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; background: #05080c">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 24px; background: #ffffff; color: #111111; text-align: center">
+<p style="margin: 0; font-size: 12px; color: #555555">Phone settings (preview)</p>
+<h2 style="margin: 0 0 8px; font-size: 20px">Allow Pause to send you notifications?</h2>
+<button onClick="{{ sysAllow }}" style="min-height: 52px; border: 0; border-radius: 26px; background: #0b57d0; color: #ffffff; font-size: 16px; font-weight: 700">Allow</button>
+<button onClick="{{ sysDeny }}" style="min-height: 48px; border: 0; background: transparent; color: #0b57d0; font-size: 16px">Don't allow</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDns }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 48px 26px 28px">
+<h2 style="margin: 0; font-size: 28px">Turn on protection</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--mute)">Set your phone's Private DNS to block adult websites and many ads. This is required to use Pause.</p>
+<div style="flex: none; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 16px; background: var(--card)">
+<p style="margin: 0; font-size: 18px; font-weight: 700; color: var(--acc); user-select: all">family.adguard-dns.com</p>
+<button onClick="{{ copyDns }}" style="min-height: 52px; border: 2px solid var(--acc); border-radius: 26px; background: transparent; color: var(--ink); font-size: 16px; font-weight: 700">Copy address</button>
+<p style="margin: 0; font-size: 14px; line-height: 1.6">1. Open phone Settings<br>2. Network and internet<br>3. Private DNS<br>4. Choose "Private DNS provider hostname"<br>5. Paste the address and Save</p>
+</div>
+<p role="status" style="margin: 0; min-height: 20px; font-size: 14px; color: #ffc9a3">{{ dnsStatus }}</p>
+<button onClick="{{ openDnsSettings }}" style="flex: none; min-height: 56px; border: 0; border-radius: 28px; background: var(--acc); color: var(--bg); font-size: 17px; font-weight: 700">Open Private DNS settings</button>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: var(--mute)">AdGuard runs this DNS service, so it receives the website addresses your phone looks up. No blocker catches everything.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSysDns }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 28px; background: #ffffff; color: #111111">
+<p style="margin: 0; font-size: 12px; color: #555555">Phone settings (preview)</p>
+<h2 style="margin: 0; font-size: 24px">Private DNS</h2>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">Private DNS provider hostname<input type="text" autocapitalize="none" value="{{ dnsText }}" onChange="{{ setDnsText }}" placeholder="dns.example.com" style="height: 52px; border: 2px solid #0b57d0; border-radius: 10px; padding: 0 12px; font-size: 16px"></label>
+<button onClick="{{ saveDns }}" style="min-height: 52px; border: 0; border-radius: 26px; background: #0b57d0; color: #ffffff; font-size: 16px; font-weight: 700">Save</button>
+<button onClick="{{ cancelDns }}" style="min-height: 48px; border: 0; background: transparent; color: #0b57d0; font-size: 16px">Cancel</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRanks }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 44px 24px 20px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 26px">All ranks</h2>
+<button onClick="{{ closeRanks }}" style="min-height: 44px; min-width: 64px; border: 0; background: transparent; color: var(--acc); font-size: 16px; font-weight: 700">{{ tr.back }}</button>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ rankRows }}" as="row" hint-placeholder-count="8">
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; border-radius: 12px; background: {{ row.bg }}; color: {{ row.color }}; font-size: 15px">
+<svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true" style="flex: none; opacity: {{ row.fade }}"><path d="{{ row.shape }}" fill="{{ row.tint }}" stroke="#0e2a3b" stroke-width="2"/><path d="{{ row.icon }}" transform="translate(14 14) scale(1.5)" fill="none" stroke="#0e2a3b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span style="flex: 1">{{ row.name }}</span><span>{{ row.when }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isNotifyGate }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 40px 28px; text-align: center">
+<h2 style="margin: 0; font-size: 30px">Turn on notifications</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--mute)">Pause needs them for rank updates and your daily check-in.</p>
+<button onClick="{{ turnOn }}" style="min-height: 56px; border: 0; border-radius: 28px; background: var(--acc); color: var(--bg); font-size: 18px; font-weight: 700">Turn on</button>
+</div>
+</sc-if>
+</div>
+</template>
+<script>
+// Tiny renderer for the screen template in index.html.
+// It updates the page in place, so scrolling, typing and animations are not reset every second.
+class DCLogic {
+  constructor() { this.props = {}; }
+  setState(changes) { Object.assign(this.state, changes); this.draw(); if (this.changed) this.changed(); }
+}
+function mount(app, template, root) {
+  const get = (scope, path) => path === 'true' ? true : path === 'false' ? false : path.split('.').reduce((o, k) => (o == null ? o : o[k]), scope);
+  const hole = (value) => value.slice(2, -2).trim();
+  const fill = (text, scope) => text.replace(/\{\{\s*([\w.$]+)\s*\}\}/g, (m, p) => { const v = get(scope, p); return v == null ? '' : v; });
+  let ids = 0;
+  const idOf = (node) => node.__id || (node.__id = ++ids);
+
+  // template -> plain description of the page
+  function build(node, scope, key, out) {
+    if (node.nodeType === 3) { if (node.textContent.trim()) out.push({ key: key + '.' + idOf(node), text: fill(node.textContent, scope) }); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    const each = (s, k) => node.childNodes.forEach((c) => build(c, s, k, out));
+    if (tag === 'sc-if') { if (get(scope, hole(node.getAttribute('value')))) each(scope, key); return; }
+    if (tag === 'sc-for') { (get(scope, hole(node.getAttribute('list'))) || []).forEach((item, i) => each({ ...scope, [node.getAttribute('as')]: item }, key + '.' + idOf(node) + '-' + i)); return; }
+    const v = { key: key + '.' + idOf(node), tag, ns: node.namespaceURI, attrs: {}, on: {}, kids: [] };
+    for (const a of node.attributes) {
+      if (/^on/i.test(a.name)) v.on[a.name.slice(2).toLowerCase()] = get(scope, hole(a.value));
+      else if (a.name === 'disabled') { if (!a.value.startsWith('{{') || get(scope, hole(a.value))) v.attrs.disabled = ''; }
+      else if (!a.name.startsWith('hint-')) v.attrs[a.name] = fill(a.value, scope);
+    }
+    node.childNodes.forEach((c) => build(c, scope, key, v.kids));
+    out.push(v);
+  }
+
+  function patch(parent, wanted) {
+    const old = new Map([...parent.childNodes].map((n) => [n.__key, n]));
+    wanted.forEach((v, i) => {
+      let el = old.get(v.key);
+      old.delete(v.key);
+      if (!el) {
+        el = v.tag ? document.createElementNS(v.ns, v.tag) : document.createTextNode('');
+        el.__key = v.key;
+        el.__on = {};
+      }
+      if (parent.childNodes[i] !== el) parent.insertBefore(el, parent.childNodes[i] || null);
+      if (!v.tag) { if (el.textContent !== v.text) el.textContent = v.text; return; }
+      for (const a of [...el.attributes]) if (!(a.name in v.attrs)) el.removeAttribute(a.name);
+      for (const [name, value] of Object.entries(v.attrs)) if (name !== 'value' && el.getAttribute(name) !== value) el.setAttribute(name, value);
+      for (const [name, handler] of Object.entries(v.on)) {
+        const event = name === 'change' && v.tag === 'input' ? 'input' : name;
+        if (!(event in el.__on)) el.addEventListener(event, (e) => el.__on[event] && el.__on[event](e));
+        el.__on[event] = handler;
+      }
+      patch(el, v.kids);
+      if ('value' in v.attrs && el.value !== v.attrs.value) el.value = v.attrs.value;
+    });
+    old.forEach((n) => n.remove());
+  }
+
+  app.draw = () => {
+    const values = app.renderVals();
+    const wanted = [];
+    template.content.childNodes.forEach((n) => build(n, values, 'r', wanted));
+    patch(root, wanted);
+  };
+  app.draw();
+  if (app.componentDidMount) app.componentDidMount();
+}
+</script>
+<script>
+// Screens and logic of Pause
+const NAMES = ['Spark','First Step','Starter','Seeker','Learner','Week Warrior','Challenger','Fortnight Fighter','Builder','Habit Breaker','Focused','Month Master','Guard','Defender','Resolute','Two Month Titan','Pathfinder','Ranger','Reclaimer','Knight','Sentinel','Warden','Iron Will','Stonewall','Half Year Hero','Gladiator','Vanguard','Commander','Captain','Champion','One Year Legend','Phoenix','Sage','Elite','Mentor','Conqueror','Two Year Titan','Paragon','Sovereign','Monk','Three Year Master','Ascendant','Mythic','Immortal','Four Year Icon','Celestial','Eternal','Transcendent','Supreme','Pause Grandmaster'];
+const AT = [0,1,2,3,5,7,10,14,18,21,25,30,37,45,52,60,70,80,90,105,120,135,150,165,180,210,240,270,300,330,365,420,480,540,600,660,730,810,900,990,1095,1170,1260,1350,1460,1530,1600,1680,1750,1825];
+const DAY = 86400000;
+// One emblem per rank, drawn on a 24 x 24 grid, in the same order as NAMES
+const ICONS = [
+'M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z',
+'M9 3C13 3 13 9 11 13H7C5 9 5 3 9 3ZM7 17H11V19C11 22 7 22 7 19ZM17 8V9M19 11V12',
+'M12 21V11M12 13C6 13 4 9 4 5C9 5 12 8 12 13M12 11C12 6 15 3 20 3C20 8 17 11 12 11',
+'M10 3A7 7 0 1 0 10 17A7 7 0 1 0 10 3M15 15L21 21',
+'M12 6C9 3 5 3 2 5V19C5 17 9 17 12 20C15 17 19 17 22 19V5C19 3 15 3 12 6V20',
+'M4 5H20V21H4ZM4 9H20M8 3V6M16 3V6M9 12H15L11 19',
+'M3 21L10 7L14 14L16 11L21 21ZM10 7V2L15 4L10 6',
+'M5 21L19 3M19 21L5 3M3 15L9 21M15 21L21 15',
+'M3 7H21V12H3ZM3 12H21V17H3ZM3 17H21V21H3ZM9 7V12M15 12V17M9 17V21M8 3H16V7H8Z',
+'M9 15L5 19A3 3 0 0 1 2 16L7 11A3 3 0 0 1 11 11M15 9L19 5A3 3 0 0 1 22 8L17 13A3 3 0 0 1 13 13M8 3L9 6M3 8L6 9',
+'M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2M12 7A5 5 0 1 0 12 17A5 5 0 1 0 12 7M12 11V13',
+'M16 3A10 10 0 1 0 21 17A8 8 0 0 1 16 3ZM5 2V6M3 4H7',
+'M5 21V8H8V4H10V8H14V4H16V8H19V21ZM10 21V16A2 2 0 0 1 14 16V21',
+'M12 2L20 5V12C20 17 16 21 12 22C8 21 4 17 4 12V5Z',
+'M5 21V4M5 4H19L15 9L19 14H5M2 21H10',
+'M4 8L8 3L12 8M12 8L16 3L20 8M7 13V21M7 13H10V21M14 13H17L14 21H18',
+'M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2M16 8L14 14L8 16L10 10Z',
+'M12 2L5 11H9L4 17H20L15 11H19ZM12 17V22',
+'M20 11A8 8 0 1 0 18 17M20 4V11H13',
+'M6 21V11C6 5 9 3 12 3C15 3 18 5 18 11V21L14 18H10ZM8 11H16M12 11V16M12 3V1',
+'M2 12C6 5 18 5 22 12C18 19 6 19 2 12ZM12 9A3 3 0 1 0 12 15A3 3 0 1 0 12 9',
+'M8 10A4 4 0 1 0 8 18A4 4 0 1 0 8 10M11 12L20 3M16 7L19 10M14 9L17 12',
+'M14 4L20 10L17 13L11 7ZM13 9L3 19L5 21L15 11M13 21H22',
+'M3 5H21V19H3ZM3 12H21M9 5V12M15 12V19',
+'M7 3H17V8C17 15 7 15 7 8ZM7 5H3C3 9 5 11 8 11M17 5H21C21 9 19 11 16 11M12 13V18M8 21H16M10 18H14',
+'M4 20L17 7V3H21V7L17 7M20 20L7 7V3H3V7L7 7M2 17L7 22M17 22L22 17',
+'M3 4L12 12L3 20M11 4L20 12L11 20',
+'M12 2L15 8L21 9L17 14L18 21L12 18L6 21L7 14L3 9L9 8Z',
+'M12 2A3 3 0 1 0 12 8A3 3 0 1 0 12 2M12 8V21M7 11H17M4 14C4 19 8 21 12 21C16 21 20 19 20 14',
+'M8 2L12 9L16 2M12 9A6 6 0 1 0 12 21A6 6 0 1 0 12 9M12 12V18M10 14L12 12',
+'M3 18L2 6L8 11L12 3L16 11L22 6L21 18ZM3 21H21',
+'M12 22C7 18 8 13 12 9C16 13 17 18 12 22ZM9 14C4 13 2 8 2 4C6 8 9 8 11 10M15 14C20 13 22 8 22 4C18 8 15 8 13 10M12 9V3',
+'M5 9L12 2L19 9ZM6 13A2 2 0 1 0 11 13M13 13A2 2 0 1 0 18 13M7 16L12 22L17 16',
+'M6 3H18L22 9L12 22L2 9ZM2 9H22M9 3L7 9L12 22L17 9L15 3',
+'M12 2V5M5 8H19M8 8V19C8 23 16 23 16 19V8M10 13H14M12 5C8 5 8 8 8 8M12 5C16 5 16 8 16 8',
+'M5 21V3H17L14 7L17 11H5M19 15L20 18L23 19L20 20L19 23',
+'M7 2L12 9L17 2M12 9L19 13V19L12 23L5 19V13ZM10 14H14M10 18H14',
+'M3 8H21M6 8V21M10 8V21M14 8V21M18 8V21M2 21H22M12 2L21 6H3Z',
+'M4 19H20M5 19L3 7L9 12L12 4L15 12L21 7L19 19M12 1V2M3 4V5M21 4V5',
+'M12 3A3 3 0 1 0 12 9A3 3 0 1 0 12 3M12 9V15M12 11L6 15M12 11L18 15M3 20C9 13 15 23 21 18M3 18C9 23 15 13 21 20',
+'M12 2L14 7H20L16 11L18 17L12 14L6 17L8 11L4 7H10ZM8 20H16M10 23H14',
+'M12 22V4M6 10L12 3L18 10M4 17L12 11L20 17',
+'M13 2L4 14H11L9 22L20 9H13Z',
+'M12 12C9 6 2 7 2 12C2 17 9 18 12 12C15 6 22 7 22 12C22 17 15 18 12 12Z',
+'M12 2L15 9H22L16 13L19 21L12 16L5 21L8 13L2 9H9ZM12 8V13',
+'M12 7A5 5 0 1 0 12 17A5 5 0 1 0 12 7M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M20 4L18 6M6 18L4 20',
+'M2 16C6 6 18 6 22 16M5 19C8 11 16 11 19 19M12 2V7M11 19H13',
+'M12 12L2 5C2 12 6 15 12 15C18 15 22 12 22 5ZM12 12V21M12 3A2 2 0 1 0 12 7A2 2 0 1 0 12 3',
+'M3 9L6 4L10 8L12 2L14 8L18 4L21 9L17 9H7ZM8 12L16 12L18 17L12 23L6 17Z',
+'M3 17L2 5L8 10L12 2L16 10L22 5L21 17ZM4 21H20M9 14H11V18M13 14V18M15 14V18'
+];
+// Every ten ranks get a new badge shape and colour
+const SHAPES = [
+'M32 3A29 29 0 1 0 32 61A29 29 0 1 0 32 3Z',
+'M32 2L58 17V47L32 62L6 47V17Z',
+'M32 2L59 11V33C59 49 46 58 32 63C18 58 5 49 5 33V11Z',
+'M20 3H44L61 20V44L44 61H20L3 44V20Z',
+'M32 1L40 9L52 8L53 20L63 32L53 44L52 56L40 55L32 63L24 55L12 56L11 44L1 32L11 20L12 8L24 9Z'
+];
+const TINTS = ['#e0a478', '#cfd8e3', '#ffd166', '#7fe0cb', '#d3b3ff'];
+const badgeOf = (i) => ({ icon: ICONS[i], shape: SHAPES[Math.floor(i / 10)], tint: TINTS[Math.floor(i / 10)] });
+const rankAt = (days) => { let i = 0; while (i < 49 && days >= AT[i + 1]) i++; return i; };
+
+const LANGS = {"en": {"timer": "Timer", "calendar": "Calendar", "advice": "Advice", "myCalendar": "My calendar", "cleanDays": "Clean days", "relapseDays": "Relapse days", "daysClean": "DAYS CLEAN", "relapsed": "I relapsed", "allRanks": "See all 50 ranks", "back": "Back", "settings": "Settings", "themes": "Themes", "share": "Share", "shareProgress": "Share progress", "helpNow": "Help me now", "lostControl": "Feeling out of control?", "startTimer": "Start your timer", "startNow": "Start now", "language": "Language", "next": "Next", "notifications": "Notifications", "cancel": "Cancel", "yesReset": "Yes, start again", "rank": "RANK"}, "bn": {"timer": "টাইমার", "calendar": "ক্যালেন্ডার", "advice": "পরামর্শ", "myCalendar": "আমার ক্যালেন্ডার", "cleanDays": "পরিষ্কার দিন", "relapseDays": "ভুল হওয়া দিন", "daysClean": "দিন পরিষ্কার", "relapsed": "আমার ভুল হয়ে গেছে", "allRanks": "৫০টি র‍্যাংক দেখুন", "back": "পিছনে", "settings": "সেটিংস", "themes": "থিম", "share": "শেয়ার", "shareProgress": "অগ্রগতি শেয়ার করুন", "helpNow": "এখনই সাহায্য করুন", "lostControl": "নিয়ন্ত্রণ হারাচ্ছেন?", "startTimer": "টাইমার শুরু করুন", "startNow": "এখনই শুরু", "language": "ভাষা", "next": "পরবর্তী", "notifications": "নোটিফিকেশন", "cancel": "বাতিল", "yesReset": "হ্যাঁ, আবার শুরু", "rank": "র‍্যাংক"}, "zh": {"timer": "计时器", "calendar": "日历", "advice": "建议", "myCalendar": "我的日历", "cleanDays": "坚持天数", "relapseDays": "破戒天数", "daysClean": "坚持天数", "relapsed": "我破戒了", "allRanks": "查看全部50个等级", "back": "返回", "settings": "设置", "themes": "主题", "share": "分享", "shareProgress": "分享进度", "helpNow": "立即帮助我", "lostControl": "感觉快控制不住了？", "startTimer": "开始计时", "startNow": "现在开始", "language": "语言", "next": "下一步", "notifications": "通知", "cancel": "取消", "yesReset": "是的，重新开始", "rank": "等级"}, "hi": {"timer": "टाइमर", "calendar": "कैलेंडर", "advice": "सलाह", "myCalendar": "मेरा कैलेंडर", "cleanDays": "साफ़ दिन", "relapseDays": "चूक वाले दिन", "daysClean": "साफ़ दिन", "relapsed": "मुझसे चूक हुई", "allRanks": "सभी 50 रैंक देखें", "back": "वापस", "settings": "सेटिंग्स", "themes": "थीम", "share": "शेयर", "shareProgress": "प्रगति शेयर करें", "helpNow": "अभी मदद करें", "lostControl": "खुद पर काबू नहीं?", "startTimer": "टाइमर शुरू करें", "startNow": "अभी शुरू करें", "language": "भाषा", "next": "आगे", "notifications": "सूचनाएँ", "cancel": "रद्द करें", "yesReset": "हाँ, फिर से शुरू करें", "rank": "रैंक"}, "es": {"timer": "Contador", "calendar": "Calendario", "advice": "Consejos", "myCalendar": "Mi calendario", "cleanDays": "Días limpios", "relapseDays": "Días de recaída", "daysClean": "DÍAS LIMPIO", "relapsed": "He recaído", "allRanks": "Ver los 50 rangos", "back": "Atrás", "settings": "Ajustes", "themes": "Temas", "share": "Compartir", "shareProgress": "Compartir progreso", "helpNow": "Ayúdame ahora", "lostControl": "¿Pierdes el control?", "startTimer": "Inicia tu contador", "startNow": "Empezar ahora", "language": "Idioma", "next": "Siguiente", "notifications": "Notificaciones", "cancel": "Cancelar", "yesReset": "Sí, empezar de nuevo", "rank": "RANGO"}, "ar": {"timer": "المؤقت", "calendar": "التقويم", "advice": "نصائح", "myCalendar": "تقويمي", "cleanDays": "أيام النقاء", "relapseDays": "أيام الانتكاس", "daysClean": "يوم نقي", "relapsed": "لقد انتكست", "allRanks": "عرض الرتب الخمسين", "back": "رجوع", "settings": "الإعدادات", "themes": "المظاهر", "share": "مشاركة", "shareProgress": "مشاركة التقدم", "helpNow": "ساعدني الآن", "lostControl": "تشعر بفقدان السيطرة؟", "startTimer": "ابدأ المؤقت", "startNow": "ابدأ الآن", "language": "اللغة", "next": "التالي", "notifications": "الإشعارات", "cancel": "إلغاء", "yesReset": "نعم، ابدأ من جديد", "rank": "الرتبة"}, "fr": {"timer": "Minuteur", "calendar": "Calendrier", "advice": "Conseils", "myCalendar": "Mon calendrier", "cleanDays": "Jours réussis", "relapseDays": "Jours de rechute", "daysClean": "JOURS SOBRES", "relapsed": "J’ai rechuté", "allRanks": "Voir les 50 rangs", "back": "Retour", "settings": "Réglages", "themes": "Thèmes", "share": "Partager", "shareProgress": "Partager mes progrès", "helpNow": "Aide-moi", "lostControl": "Tu perds le contrôle ?", "startTimer": "Lance ton minuteur", "startNow": "Commencer", "language": "Langue", "next": "Suivant", "notifications": "Notifications", "cancel": "Annuler", "yesReset": "Oui, recommencer", "rank": "RANG"}, "pt": {"timer": "Cronômetro", "calendar": "Calendário", "advice": "Conselhos", "myCalendar": "Meu calendário", "cleanDays": "Dias limpos", "relapseDays": "Dias de recaída", "daysClean": "DIAS LIMPO", "relapsed": "Tive uma recaída", "allRanks": "Ver os 50 níveis", "back": "Voltar", "settings": "Configurações", "themes": "Temas", "share": "Compartilhar", "shareProgress": "Compartilhar progresso", "helpNow": "Ajude-me agora", "lostControl": "Perdendo o controle?", "startTimer": "Inicie o cronômetro", "startNow": "Começar agora", "language": "Idioma", "next": "Próximo", "notifications": "Notificações", "cancel": "Cancelar", "yesReset": "Sim, recomeçar", "rank": "NÍVEL"}, "ru": {"timer": "Таймер", "calendar": "Календарь", "advice": "Советы", "myCalendar": "Мой календарь", "cleanDays": "Чистые дни", "relapseDays": "Дни срыва", "daysClean": "ДНЕЙ БЕЗ СРЫВА", "relapsed": "Я сорвался", "allRanks": "Все 50 рангов", "back": "Назад", "settings": "Настройки", "themes": "Темы", "share": "Поделиться", "shareProgress": "Поделиться успехом", "helpNow": "Помоги мне", "lostControl": "Теряете контроль?", "startTimer": "Запустите таймер", "startNow": "Начать сейчас", "language": "Язык", "next": "Далее", "notifications": "Уведомления", "cancel": "Отмена", "yesReset": "Да, начать заново", "rank": "РАНГ"}, "ur": {"timer": "ٹائمر", "calendar": "کیلنڈر", "advice": "مشورہ", "myCalendar": "میرا کیلنڈر", "cleanDays": "صاف دن", "relapseDays": "لغزش کے دن", "daysClean": "صاف دن", "relapsed": "مجھ سے لغزش ہوئی", "allRanks": "تمام 50 رینک دیکھیں", "back": "واپس", "settings": "سیٹنگز", "themes": "تھیمز", "share": "شیئر", "shareProgress": "پیش رفت شیئر کریں", "helpNow": "ابھی مدد کریں", "lostControl": "خود پر قابو نہیں؟", "startTimer": "ٹائمر شروع کریں", "startNow": "ابھی شروع کریں", "language": "زبان", "next": "اگلا", "notifications": "اطلاعات", "cancel": "منسوخ", "yesReset": "ہاں، دوبارہ شروع کریں", "rank": "رینک"}, "id": {"timer": "Waktu", "calendar": "Kalender", "advice": "Saran", "myCalendar": "Kalender saya", "cleanDays": "Hari bersih", "relapseDays": "Hari kambuh", "daysClean": "HARI BERSIH", "relapsed": "Saya kambuh", "allRanks": "Lihat 50 peringkat", "back": "Kembali", "settings": "Pengaturan", "themes": "Tema", "share": "Bagikan", "shareProgress": "Bagikan progres", "helpNow": "Bantu saya", "lostControl": "Sulit menahan diri?", "startTimer": "Mulai waktumu", "startNow": "Mulai sekarang", "language": "Bahasa", "next": "Lanjut", "notifications": "Notifikasi", "cancel": "Batal", "yesReset": "Ya, mulai lagi", "rank": "PERINGKAT"}, "de": {"timer": "Timer", "calendar": "Kalender", "advice": "Rat", "myCalendar": "Mein Kalender", "cleanDays": "Saubere Tage", "relapseDays": "Rückfalltage", "daysClean": "TAGE SAUBER", "relapsed": "Ich hatte einen Rückfall", "allRanks": "Alle 50 Ränge", "back": "Zurück", "settings": "Einstellungen", "themes": "Designs", "share": "Teilen", "shareProgress": "Fortschritt teilen", "helpNow": "Hilf mir jetzt", "lostControl": "Verlierst du die Kontrolle?", "startTimer": "Timer starten", "startNow": "Jetzt starten", "language": "Sprache", "next": "Weiter", "notifications": "Mitteilungen", "cancel": "Abbrechen", "yesReset": "Ja, neu anfangen", "rank": "RANG"}, "ja": {"timer": "タイマー", "calendar": "カレンダー", "advice": "アドバイス", "myCalendar": "マイカレンダー", "cleanDays": "継続日数", "relapseDays": "失敗した日", "daysClean": "日継続", "relapsed": "失敗してしまった", "allRanks": "50ランクを見る", "back": "戻る", "settings": "設定", "themes": "テーマ", "share": "共有", "shareProgress": "進捗を共有", "helpNow": "今すぐ助けて", "lostControl": "抑えられない？", "startTimer": "タイマーを開始", "startNow": "今から開始", "language": "言語", "next": "次へ", "notifications": "通知", "cancel": "キャンセル", "yesReset": "はい、やり直す", "rank": "ランク"}};
+const DIALS = ["Classic Sweep", "Orbit", "Heartbeat", "Radar", "Tick Hand", "Twin Gears", "Wave", "Calm Breath", "Comet", "Hex March", "Atom", "Sunburst", "Equalizer", "Fireflies", "Swing Arc", "Loader Steps", "Petals", "Square March", "Triangle Spin", "Neon Flicker", "Bead Chain", "Twin Comet"];
+const THEMES = [
+['Ocean Calm', 'Classic', '#0e2a3b', '#143648', '#1d4456', '#5ec8b5', '#f4f1ea', '#a9c7cf'],
+['Midnight', 'Classic', '#0b0d14', '#171b28', '#2a3044', '#8ab4ff', '#f2f4fb', '#a8b0c8'],
+['Forest', 'Classic', '#10241a', '#193526', '#27503a', '#8fdc8a', '#f1f6ee', '#afc8b4'],
+['Sunset', 'Classic', '#2a1520', '#3d2030', '#5a3044', '#ffab73', '#fff2ea', '#e0bcc4'],
+['Web Swinger', 'Heroes', '#1c0b14', '#32111f', '#24408e', '#ff6b6b', '#f6f7ff', '#c3b6d0'],
+['Iron Forge', 'Heroes', '#2a0d0d', '#431714', '#6b2a20', '#ffc857', '#fff4e2', '#e2bfa8'],
+['Night Watch', 'Heroes', '#0d0e10', '#1b1d21', '#33363d', '#ffd93d', '#f5f5f5', '#b3b6bd'],
+['Sky Guardian', 'Heroes', '#0b1a44', '#142860', '#8f2432', '#7cc4ff', '#ffffff', '#b9c6ea'],
+['Gamma Power', 'Heroes', '#1b1030', '#2b1b48', '#43296b', '#9be15d', '#f6fff0', '#c4b5dd'],
+['Storm Lord', 'Heroes', '#131b2b', '#202c44', '#34466a', '#ffe066', '#f4f7ff', '#aebbd6'],
+['Orange Spirit', 'Anime style', '#231206', '#3a1e0a', '#5c3110', '#ff9f43', '#fff5ea', '#e3c1a0'],
+['Sea Voyager', 'Anime style', '#062531', '#0c3a4b', '#12586f', '#ff8f70', '#fff8e8', '#a8d3dd'],
+['Soul Blade', 'Anime style', '#101014', '#1e1e26', '#3a3a48', '#ff7a45', '#f7f7fa', '#b5b5c3'],
+['Energy Burst', 'Anime style', '#0d1540', '#17235f', '#2a3a8c', '#ffb627', '#f5f7ff', '#b4bdea'],
+['Sakura Blade', 'Anime style', '#24101c', '#3a1a2e', '#5a2a47', '#ff9ec4', '#fff0f6', '#dcb3c6'],
+['Shadow Ninja', 'Anime style', '#110d1c', '#1e1830', '#352a55', '#b79cff', '#f4f0ff', '#b6abd3'],
+['Glacier', 'Nature', '#0a1f2b', '#12323f', '#1f4d5e', '#9fe8ff', '#f0fbff', '#aacbd6'],
+['Desert Dune', 'Nature', '#2b1d10', '#41301c', '#63492a', '#f2c879', '#fff7e8', '#d8c2a0'],
+['Rainforest', 'Nature', '#06201c', '#0d342e', '#17504a', '#4fe0a0', '#eefff7', '#9ccdbb'],
+['Volcano', 'Nature', '#1d0a08', '#32130f', '#571f18', '#ff8a5c', '#fff1ec', '#dfb3a8'],
+['Lavender Field', 'Nature', '#1c1430', '#2c2148', '#453470', '#cdb4ff', '#f8f4ff', '#c0b2dd'],
+['Deep Sea', 'Nature', '#031525', '#08263f', '#103c60', '#3ddbd9', '#ecfdff', '#93bfcf'],
+['Autumn Leaf', 'Nature', '#241205', '#3a200c', '#5b3414', '#ffb04d', '#fff5e9', '#dcbd9b'],
+['Moonlit Snow', 'Nature', '#141a22', '#222b37', '#364354', '#e4f1ff', '#ffffff', '#b4c2d2'],
+['Cyber Pink', 'Neon', '#14061c', '#260d33', '#431758', '#ff5fd2', '#fff0fb', '#d5aed0'],
+['Laser Lime', 'Neon', '#0b1006', '#171f0d', '#2a3817', '#c6ff3d', '#fbfff0', '#bccb9c'],
+['Electric Blue', 'Neon', '#050a1f', '#0d1638', '#182862', '#4dd2ff', '#eef8ff', '#a3b6da'],
+['Synthwave', 'Neon', '#180a2e', '#2a124a', '#451d73', '#ff9a62', '#fff4f0', '#c9b0e4'],
+['Matrix Code', 'Neon', '#020c05', '#082012', '#10381f', '#39ff88', '#e9fff1', '#8fc4a3'],
+['Plasma', 'Neon', '#110524', '#200c40', '#371569', '#b56bff', '#f7efff', '#bfabdd'],
+['Arcade', 'Neon', '#0d0d1f', '#1a1a38', '#2c2c5c', '#ffe14d', '#fffdf0', '#b9b9da'],
+['Black Gold', 'Premium', '#0c0b08', '#1a1812', '#322d1f', '#e8c268', '#fbf6e8', '#bdb49c'],
+['Rose Gold', 'Premium', '#22141a', '#362029', '#54333f', '#f3b6a6', '#fff3f0', '#d6b7b6'],
+['Emerald', 'Premium', '#041a12', '#0a2d20', '#12452f', '#5fe3a1', '#effff6', '#9fc8b4'],
+['Royal Velvet', 'Premium', '#180b26', '#29133f', '#411f61', '#f0c75e', '#fbf5ff', '#c3add8'],
+['Carbon', 'Premium', '#101112', '#1d1f21', '#34373a', '#ff6f61', '#f4f4f4', '#adb0b4'],
+['Pearl Navy', 'Premium', '#0a1430', '#132150', '#213476', '#f1e3c6', '#ffffff', '#b3bedb'],
+['Platinum', 'Premium', '#15171a', '#24282d', '#3b4148', '#dfe6ee', '#ffffff', '#aeb6c0']
+];
+class Component extends DCLogic {
+state = { screen: 'splash', rule: 0, start: 0, now: Date.now(), allowed: false, notice: '', confirming: false, years: '', months: '', days: '', date: '', error: '', rank: 0, firstStart: 0, relapses: [], histY: new Date().getFullYear(), histM: new Date().getMonth(), tasks: [], taskIndex: 0, taskEnd: 0, shareStatus: '', lang: 'en', dial: 0, daily: false, remindAt: '21:00', discreet: false, pin: '', entry: '', lockHint: '', motion: true, wipeAsk: false, themeTab: 'colors', after: 'dns', dnsText: '', dnsStatus: '', image: '', theme: 0, mode: 'calendar', part: 'date', unit: 'hour', hour: 12, minute: 0, pm: false, calY: new Date().getFullYear(), calM: new Date().getMonth() };
+componentDidMount() {
+this.intro = setTimeout(() => this.setState({ screen: 'rules' }), 2800);
+this.tick = setInterval(() => this.update(), 1000);
+}
+componentWillUnmount() { clearTimeout(this.intro); clearInterval(this.tick); }
+update() {
+const s = this.state;
+const now = Date.now();
+if (!s.start) return;
+const rank = rankAt(Math.floor((now - s.start) / DAY));
+const next = { now, rank };
+if (rank > s.rank && s.allowed) next.notice = s.discreet ? 'You have a new update.' : 'Pause: New rank unlocked! You are now ' + NAMES[rank] + '.';
+this.setState(next);
+}
+begin(start) {
+const now = Date.now();
+this.setState({ screen: 'home', start, firstStart: start, relapses: [], now, rank: rankAt(Math.floor((now - start) / DAY)), error: '' });
+}
+earlier() {
+const s = this.state;
+const now = new Date();
+let start;
+if (s.mode === 'calendar') {
+if (!s.date) return this.setState({ error: 'Tap a day on the calendar.' });
+start = new Date(s.date + 'T00:00:00');
+start.setHours((s.hour % 12) + (s.pm ? 12 : 0), s.minute, 0, 0);
+} else {
+const y = Number(s.years || 0), m = Number(s.months || 0), d = Number(s.days || 0);
+if (![y, m, d].every((n) => Number.isInteger(n) && n >= 0) || y + m + d === 0) return this.setState({ error: 'Enter years, months or days, or pick a date.' });
+start = new Date(now);
+start.setMonth(start.getMonth() - (y * 12 + m));
+start.setDate(start.getDate() - d);
+}
+if (!(start.getTime() > 0 && start.getTime() <= now.getTime())) return this.setState({ error: 'The start date must be in the past.' });
+this.begin(start.getTime());
+}
+clockVals() {
+const s = this.state;
+const pad = (n) => String(n).padStart(2, '0');
+const isHour = s.unit === 'hour';
+const angle = (isHour ? (s.hour % 12) * 30 : s.minute * 6) * Math.PI / 180;
+const face = Array.from({ length: 12 }, (_, i) => {
+const value = isHour ? (i === 0 ? 12 : i) : i * 5;
+const on = value === (isHour ? s.hour : s.minute);
+const a = i * Math.PI / 6;
+return {
+label: isHour ? value : pad(value),
+aria: (isHour ? 'Hour ' : 'Minute ') + value,
+left: (100 + 94 * Math.sin(a)) + 'px', top: (100 - 94 * Math.cos(a)) + 'px',
+bg: on ? 'var(--acc)' : 'transparent', color: on ? 'var(--bg)' : 'var(--ink)',
+pick: () => this.setState(isHour ? { hour: value, unit: 'minute', error: '' } : { minute: value, error: '' })
+};
+});
+return {
+face,
+handX: 120 + 76 * Math.sin(angle), handY: 120 - 76 * Math.cos(angle),
+hourText: pad(s.hour), minText: pad(s.minute), half: s.pm ? 'PM' : 'AM',
+hourBg: isHour ? 'var(--acc)' : 'var(--bg)', hourColor: isHour ? 'var(--bg)' : 'var(--ink)',
+minBg: isHour ? 'var(--bg)' : 'var(--acc)', minColor: isHour ? 'var(--ink)' : 'var(--bg)',
+pickHours: () => this.setState({ unit: 'hour' }),
+pickMinutes: () => this.setState({ unit: 'minute' }),
+toggleHalf: () => this.setState({ pm: !s.pm, error: '' }),
+minusMin: () => this.setState({ minute: (s.minute + 59) % 60, unit: 'minute', error: '' }),
+plusMin: () => this.setState({ minute: (s.minute + 1) % 60, unit: 'minute', error: '' })
+};
+}
+historyVals() {
+const s = this.state;
+const pad = (n) => String(n).padStart(2, '0');
+const keyOf = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const todayKey = keyOf(new Date(s.now));
+const firstKey = s.firstStart ? keyOf(new Date(s.firstStart)) : '';
+const bad = new Set(s.relapses);
+let cleanTotal = 0;
+if (s.firstStart) {
+for (const d = new Date(s.firstStart); keyOf(d) <= todayKey; d.setDate(d.getDate() + 1)) if (!bad.has(keyOf(d))) cleanTotal++;
+}
+const histCells = [];
+for (let i = 0; i < new Date(s.histY, s.histM, 1).getDay(); i++) histCells.push({ label: '', mark: '', title: '', bg: 'transparent', color: 'transparent' });
+for (let d = 1; d <= new Date(s.histY, s.histM + 1, 0).getDate(); d++) {
+const key = s.histY + '-' + pad(s.histM + 1) + '-' + pad(d);
+const red = bad.has(key);
+const green = !red && firstKey && key >= firstKey && key <= todayKey;
+histCells.push({ label: d, mark: red ? '✕' : green ? '✓' : '', title: key + (red ? ' relapse' : green ? ' clean' : ''), bg: red ? '#c62828' : green ? '#1f7a43' : 'var(--bg)', color: red || green ? '#ffffff' : '#7f9ca6' });
+}
+const move = (n) => () => { const d = new Date(s.histY, s.histM + n, 1); this.setState({ histY: d.getFullYear(), histM: d.getMonth() }); };
+return {
+isHistory: s.screen === 'history',
+histCells, cleanTotal, relapseTotal: bad.size,
+histLabel: ['January','February','March','April','May','June','July','August','September','October','November','December'][s.histM] + ' ' + s.histY,
+histPrev: move(-1), histNext: move(1),
+goCalendar: () => { const d = new Date(); this.setState({ screen: 'history', histY: d.getFullYear(), histM: d.getMonth(), confirming: false }); },
+goTimer: () => this.setState({ screen: 'home' })
+};
+}
+adviceVals() {
+const s = this.state;
+const TASKS = [
+{ kind: 'breathe', title: 'Slow breathing', text: '', secs: 60 },
+{ kind: 'walk', title: 'Go for a walk', text: 'Leave the room. Walk and look around you.', secs: 120 },
+{ kind: 'jacks', title: 'Jumping jacks', text: 'Move your whole body. Rest if you feel pain or dizzy.', secs: 45 },
+{ kind: 'push', title: 'Push ups', text: 'Do as many as you comfortably can. Knees down is fine.', secs: 45 },
+{ kind: 'water', title: 'Drink water', text: 'Get a glass of water and sip it slowly, away from your phone screen.', secs: 45 },
+{ kind: 'squat', title: 'Squats', text: 'Bend your knees and stand up again, at your own pace.', secs: 45 },
+{ kind: 'plank', title: 'Plank', text: 'Hold your body straight. Knees down is fine. Keep breathing.', secs: 30 },
+{ kind: 'walk', title: 'Run in place', text: 'Jog lightly where you are.', secs: 60 },
+{ kind: 'arms', title: 'Arm circles', text: 'Stretch your arms out and draw big circles.', secs: 45 },
+{ kind: 'stretch', title: 'Full body stretch', text: 'Reach up high, then bend gently to each side.', secs: 60 },
+{ kind: 'walk', title: 'Climb stairs', text: 'Walk up and down some stairs, holding the rail.', secs: 90 },
+{ kind: 'breathe', title: 'Quiet prayer or meditation', text: 'Sit still. Pray, or just notice your breath.', secs: 120 },
+{ kind: 'eye', title: '5-4-3-2-1 grounding', text: 'Name 5 things you see, 4 you feel, 3 you hear, 2 you smell, 1 you taste.', secs: 60 },
+{ kind: 'eye', title: 'Count backwards', text: 'Count down from 100 in steps of 7.', secs: 60 },
+{ kind: 'write', title: 'Write it down', text: 'Write what you feel right now and what started it.', secs: 90 },
+{ kind: 'write', title: 'Three good reasons', text: 'Write 3 reasons why you want to stay clean.', secs: 60 },
+{ kind: 'book', title: 'Read a few pages', text: 'Pick up a real book and read.', secs: 120 },
+{ kind: 'call', title: 'Call someone', text: 'Call a friend or family member and just chat.', secs: 120 },
+{ kind: 'broom', title: 'Tidy your room', text: 'Make your bed or clear your table.', secs: 120 },
+{ kind: 'shower', title: 'Wash your face', text: 'Splash water on your face, or take a quick shower.', secs: 60 },
+{ kind: 'sun', title: 'Step outside', text: 'Go to a balcony, roof or door. Look at the sky.', secs: 90 }
+];
+const begin = (tasks, index) => this.setState({ screen: 'task', tasks, taskIndex: index, now: Date.now(), taskEnd: Date.now() + TASKS[tasks[index]].secs * 1000 });
+const startTasks = () => {
+const order = TASKS.map((_, i) => i);
+for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+begin(order.slice(0, 3), 0);
+};
+const task = TASKS[s.tasks[s.taskIndex]] || TASKS[0];
+const left = Math.max(0, Math.ceil((s.taskEnd - s.now) / 1000));
+const step = (task.secs - left) % 12;
+const done = left === 0;
+return {
+isAdvice: s.screen === 'advice', isTask: s.screen === 'task', isTaskDone: s.screen === 'taskDone',
+goAdvice: () => this.setState({ screen: 'advice', confirming: false }),
+startTasks,
+tips: [
+{ title: 'Change your place', text: 'Get out of bed or the bathroom. Sit where other people are.' },
+{ title: 'Put the phone away', text: 'Charge it in another room, especially at night.' },
+{ title: 'Talk to someone', text: 'Message or call a person you trust. You do not have to explain everything.' },
+{ title: 'Get real support', text: 'If it keeps hurting your sleep, study, work or mood, a counsellor or doctor can help.' }
+],
+taskNumber: s.taskIndex + 1, taskTitle: task.title,
+taskText: task.kind === 'breathe' ? (step < 4 ? 'Breathe in through your nose...' : step < 6 ? 'Hold...' : 'Breathe out slowly...') : task.text,
+isBreathe: task.kind === 'breathe', isWalk: task.kind === 'walk', isJacks: task.kind === 'jacks', isPush: task.kind === 'push', isWater: task.kind === 'water', isSquat: task.kind === 'squat', isPlank: task.kind === 'plank', isArms: task.kind === 'arms', isStretch: task.kind === 'stretch', isEye: task.kind === 'eye', isWrite: task.kind === 'write', isBook: task.kind === 'book', isCall: task.kind === 'call', isBroom: task.kind === 'broom', isShower: task.kind === 'shower', isSun: task.kind === 'sun',
+taskClock: Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'),
+nextLabel: done ? (s.taskIndex === 2 ? 'Finish' : 'Next task') : 'Skip this task',
+nextBg: done ? 'var(--acc)' : 'var(--card)', nextColor: done ? 'var(--bg)' : 'var(--ink)',
+nextTask: () => (s.taskIndex === 2 ? this.setState({ screen: 'taskDone' }) : begin(s.tasks, s.taskIndex + 1))
+};
+}
+themeVals() {
+const s = this.state;
+const [, , bg, card, line, acc, ink, mute] = THEMES[s.theme];
+return {
+themeVars: '--bg: ' + bg + '; --card: ' + card + '; --line: ' + line + '; --acc: ' + acc + '; --ink: ' + ink + '; --mute: ' + mute,
+isThemes: s.screen === 'themes',
+openThemes: () => this.setState({ screen: 'themes', themeTab: 'colors', confirming: false }),
+themeGroups: ['Classic', 'Heroes', 'Anime style', 'Nature', 'Neon', 'Premium'].map((title) => ({
+title,
+items: THEMES.map((t, i) => ({ label: t[0], group: t[1], bg: t[2], line: t[4], acc: t[5], ink: t[6], on: i === s.theme, ring: i === s.theme ? t[5] : t[4], pick: () => this.setState({ theme: i }) })).filter((t) => t.group === title)
+}))
+};
+}
+shareProgress() {
+const s = this.state;
+const days = Math.max(0, Math.floor((Date.now() - s.start) / DAY));
+const text = 'My Pause progress: ' + days + ' day streak. Rank ' + (s.rank + 1) + ' of 50, ' + NAMES[s.rank] + '.';
+const show = (shareStatus) => this.setState({ shareStatus });
+const copy = () => {
+try { navigator.clipboard.writeText(text).then(() => show('Copied. Paste it anywhere.'), () => show(text)); }
+catch (e) { show(text); }
+};
+if (navigator.share) navigator.share({ text }).then(() => show('Shared.'), (e) => { if (e.name !== 'AbortError') copy(); });
+else copy();
+}
+settingsVals() {
+const s = this.state;
+const flip = (key) => () => this.setState({ [key]: !s[key] });
+const onOff = (v) => (v ? 'On' : 'Off');
+const out = {
+tr: LANGS[s.lang], lang: s.lang, dir: s.lang === 'ar' || s.lang === 'ur' ? 'rtl' : 'ltr',
+rootClass: s.motion ? '' : 'still',
+isSettings: s.screen === 'settings', openDials: () => this.setState({ screen: 'themes', themeTab: 'dials', confirming: false }),
+showColors: () => this.setState({ themeTab: 'colors' }),
+isColors: s.themeTab === 'colors', isDialTab: s.themeTab === 'dials',
+colorsBg: s.themeTab === 'colors' ? 'var(--acc)' : 'transparent', colorsFg: s.themeTab === 'colors' ? 'var(--bg)' : 'var(--ink)',
+dialsBg: s.themeTab === 'dials' ? 'var(--acc)' : 'transparent', dialsFg: s.themeTab === 'dials' ? 'var(--bg)' : 'var(--ink)', isLocked: s.screen === 'locked',
+openSettings: () => this.setState({ screen: 'settings', confirming: false, wipeAsk: false, lockHint: '' }),
+setLang: (e) => this.setState({ lang: e.target.value }),
+allowed: s.allowed, toggleNotify: () => this.setState(s.allowed ? { allowed: false } : { screen: 'sysNotify', after: 'settings' }), notifyText: onOff(s.allowed),
+daily: s.daily, toggleDaily: flip('daily'), dailyText: onOff(s.daily),
+remindAt: s.remindAt, setRemindAt: (e) => this.setState({ remindAt: e.target.value }),
+discreet: s.discreet, toggleDiscreet: flip('discreet'), discreetText: onOff(s.discreet),
+motion: s.motion, toggleMotion: flip('motion'), motionText: onOff(s.motion),
+pin: s.pin, lockHint: s.lockHint, entry: s.entry,
+setPin: (e) => this.setState({ pin: e.target.value.replace(/[^0-9]/g, '').slice(0, 4), lockHint: '' }),
+lockNow: () => this.setState(s.pin.length === 4 ? { screen: 'locked', entry: '' } : { lockHint: 'Set a 4 digit PIN first.' }),
+tryPin: (e) => { const entry = e.target.value; this.setState(entry === s.pin ? { screen: 'home', entry: '' } : { entry }); },
+replayRules: () => this.setState({ screen: 'rules', rule: 0, review: true }),
+wipeText: s.wipeAsk ? 'Tap again to erase everything' : 'Erase all my data',
+wipe: () => this.setState(s.wipeAsk ? { screen: 'rules', rule: 0, review: false, start: 0, firstStart: 0, relapses: [], rank: 0, pin: '', dnsText: '', dnsStatus: '', allowed: false, notice: '', date: '', years: '', months: '', days: '', wipeAsk: false } : { wipeAsk: true }),
+dialList: DIALS.map((label, i) => ({ label, on: i === s.dial, ring: i === s.dial ? 'var(--acc)' : 'var(--line)', pick: () => this.setState({ dial: i }) }))
+};
+DIALS.forEach((_, i) => { out['dial' + i] = i === s.dial; });
+return out;
+}
+finalVals() {
+const s = this.state;
+const HOST = 'family.adguard-dns.com';
+const next = s.start ? 'home' : 'setup';
+return {
+isSysNotify: s.screen === 'sysNotify',
+sysAllow: () => this.setState({ allowed: true, screen: s.after }),
+sysDeny: () => this.setState({ allowed: false, screen: s.after }),
+isDns: s.screen === 'dns', isSysDns: s.screen === 'sysDns',
+dnsStatus: s.dnsStatus, dnsText: s.dnsText,
+copyDns: () => {
+const manual = () => this.setState({ dnsStatus: 'Press and hold the address to copy it.' });
+try { navigator.clipboard.writeText(HOST).then(() => this.setState({ dnsStatus: 'Copied.' }), manual); } catch (e) { manual(); }
+},
+openDnsSettings: () => this.setState({ screen: 'sysDns', dnsStatus: '' }),
+setDnsText: (e) => this.setState({ dnsText: e.target.value }),
+saveDns: () => this.setState(s.dnsText.trim().toLowerCase() === HOST ? { screen: next } : { screen: 'dns', dnsStatus: 'Protection is not on yet. Use the exact address above.' }),
+cancelDns: () => this.setState({ screen: 'dns', dnsStatus: 'Protection is required to continue.' }),
+image: s.image, hasImage: !!s.image,
+download: () => this.makeImage()
+};
+}
+makeImage() {
+const s = this.state;
+const [, , bg, card, , acc, ink, mute] = THEMES[s.theme];
+const days = Math.max(0, Math.floor((Date.now() - s.start) / DAY));
+const canvas = document.createElement('canvas');
+canvas.width = 1080; canvas.height = 1350;
+const g = canvas.getContext('2d');
+g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
+g.fillStyle = card; g.fillRect(70, 70, 940, 1210);
+g.strokeStyle = acc; g.lineWidth = 6; g.strokeRect(70, 70, 940, 1210);
+g.textAlign = 'center';
+const text = (value, y, size, color) => { g.fillStyle = color; g.font = 'bold ' + size + 'px system-ui, sans-serif'; g.fillText(value, 540, y); };
+text('PAUSE', 190, 56, acc);
+const badge = badgeOf(s.rank);
+g.save(); g.translate(348, 250); g.scale(6, 6);
+g.fillStyle = badge.tint; g.fill(new Path2D(badge.shape));
+g.translate(14, 14); g.scale(1.5, 1.5);
+g.strokeStyle = '#10141c'; g.lineWidth = 1.8; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(new Path2D(badge.icon));
+g.restore();
+text(NAMES[s.rank], 735, 68, ink);
+text('Rank ' + (s.rank + 1) + ' of 50', 800, 38, mute);
+text(String(days), 1040, 210, ink);
+text('DAY STREAK', 1120, 44, mute);
+text(new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 1215, 34, mute);
+const url = canvas.toDataURL('image/png');
+if (plugins) return this.saveImage(url).catch(() => {});
+const link = document.createElement('a');
+link.href = url; link.download = 'pause-achievement.png';
+document.body.appendChild(link); link.click(); link.remove();
+this.setState({ image: url, shareStatus: 'If it did not download, press and hold the picture below to save it.' });
+}
+renderVals() {
+const s = this.state;
+const rules = [
+['Discipline is a daily choice', 'You do not need to win forever today. You only need to win today.'],
+['Know your triggers', 'Boredom, stress, loneliness and late night scrolling often start an urge. Notice yours.'],
+['Protect your space', 'Keep your phone out of bed. Block the sites and apps that pull you back.'],
+['Pause, then move', 'When an urge comes, wait 10 minutes. Stand up, drink water, walk or talk to someone.'],
+['A slip is not the end', 'Be honest. If you fall, reset, learn what happened and start again without shaming yourself.']
+];
+const secs = s.start ? Math.max(0, Math.floor((s.now - s.start) / 1000)) : 0;
+const elapsedDays = Math.floor(secs / 86400);
+const rank = s.rank;
+const pad = (n) => String(n).padStart(2, '0');
+const last = rank === 49;
+const progress = last ? 100 : Math.min(100, ((secs / 86400 - AT[rank]) / (AT[rank + 1] - AT[rank])) * 100);
+const left = last ? 0 : AT[rank + 1] - elapsedDays;
+const edit = (key) => (e) => this.setState({ [key]: e.target.value, error: '' });
+const today = new Date();
+const move = (n) => () => { const d = new Date(s.calY, s.calM + n, 1); this.setState({ calY: d.getFullYear(), calM: d.getMonth() }); };
+const cells = [];
+for (let i = 0; i < new Date(s.calY, s.calM, 1).getDay(); i++) cells.push({ label: '', aria: 'Empty', off: true, bg: 'transparent', color: 'transparent', pick: () => {} });
+for (let d = 1; d <= new Date(s.calY, s.calM + 1, 0).getDate(); d++) {
+const key = s.calY + '-' + pad(s.calM + 1) + '-' + pad(d);
+const future = new Date(s.calY, s.calM, d) > today;
+const on = key === s.date;
+cells.push({ label: d, aria: key, off: future, bg: on ? 'var(--acc)' : 'transparent', color: on ? 'var(--bg)' : future ? '#587786' : 'var(--ink)', pick: () => this.setState({ date: key, error: '' }) });
+}
+const ago = s.date ? Math.max(0, Math.floor((today - new Date(s.date + 'T00:00:00')) / DAY)) : 0;
+return {
+...this.themeVals(),
+...this.finalVals(),
+...this.settingsVals(),
+...this.historyVals(),
+isShare: s.screen === 'share',
+openShare: () => this.setState({ screen: 'share', image: '', shareStatus: '', confirming: false }),
+doShare: () => this.shareProgress(),
+shareStatus: s.shareStatus,
+shareDate: new Date(s.now).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+...this.adviceVals(),
+isSplash: s.screen === 'splash',
+isRules: s.screen === 'rules',
+isPermission: s.screen === 'permission',
+isSetup: s.screen === 'setup',
+isHome: s.screen === 'home',
+isRanks: s.screen === 'ranks',
+ruleNumber: s.rule + 1,
+ruleTitle: rules[s.rule][0],
+ruleText: rules[s.rule][1],
+ruleButton: s.rule === 4 ? 'I am ready' : LANGS[s.lang].next,
+nextRule: () => this.setState(s.rule === 4 ? { screen: s.review ? 'settings' : 'permission' } : { rule: s.rule + 1 }),
+allow: () => this.setState({ screen: 'sysNotify', after: 'dns' }),
+deny: () => this.setState({ allowed: false, screen: 'dns' }),
+startNow: () => this.begin(Date.now()),
+startEarlier: () => this.earlier(),
+years: s.years, months: s.months, days: s.days, error: s.error,
+setYears: edit('years'), setMonths: edit('months'), setDays: edit('days'),
+isCalendar: s.mode === 'calendar', isDuration: s.mode === 'duration',
+useCalendar: () => this.setState({ mode: 'calendar', error: '' }),
+useDuration: () => this.setState({ mode: 'duration', error: '' }),
+calTabBg: s.mode === 'calendar' ? 'var(--acc)' : 'transparent', calTabColor: s.mode === 'calendar' ? 'var(--bg)' : 'var(--ink)',
+durTabBg: s.mode === 'duration' ? 'var(--acc)' : 'transparent', durTabColor: s.mode === 'duration' ? 'var(--bg)' : 'var(--ink)',
+monthLabel: ['January','February','March','April','May','June','July','August','September','October','November','December'][s.calM] + ' ' + s.calY,
+prevMonth: move(-1), nextMonth: move(1), prevYear: move(-12), nextYear: move(12),
+cells,
+...this.clockVals(),
+dateLabel: s.date || 'Choose date',
+timeLabel: pad(s.hour) + ':' + pad(s.minute) + (s.pm ? ' PM' : ' AM'),
+isDatePart: s.part === 'date', isTimePart: s.part === 'time',
+showDate: () => this.setState({ part: 'date' }),
+showTime: () => this.setState({ part: 'time', unit: 'hour', error: '' }),
+dateColor: s.part === 'date' ? 'var(--acc)' : 'var(--mute)', timeColor: s.part === 'time' ? 'var(--acc)' : 'var(--mute)',
+pickedText: s.date ? ago + ' days ago. Now set the time above.' : 'Tap the day you started',
+rankNumber: rank + 1,
+rankName: NAMES[rank],
+badge: badgeOf(rank),
+progress: progress + '%',
+nextText: last ? 'You reached the final rank. 5 years strong.' : 'Next: ' + NAMES[rank + 1] + ' in ' + left + (left === 1 ? ' day' : ' days'),
+dayCount: elapsedDays,
+timeText: pad(Math.floor(secs / 3600) % 24) + ':' + pad(Math.floor(secs / 60) % 60) + ':' + pad(secs % 60),
+secDash: ((secs % 60) / 60 * 703.7) + ' 703.7',
+hasNotice: !!s.notice,
+notice: s.notice,
+closeNotice: () => this.setState({ notice: '' }),
+confirming: s.confirming,
+notConfirming: !s.confirming,
+ask: () => this.setState({ confirming: true }),
+cancel: () => this.setState({ confirming: false }),
+reset: () => this.setState({ relapses: [...s.relapses, today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate())], confirming: false, start: Date.now(), now: Date.now(), rank: 0, notice: 'Timer reset. Starting again takes courage. Day 0 starts now.' }),
+openRanks: () => this.setState({ screen: 'ranks' }),
+closeRanks: () => this.setState({ screen: 'home' }),
+testNotice: () => this.setState({ screen: 'home', notice: 'Pause: New rank unlocked! You are now ' + NAMES[Math.min(49, rank + 1)] + '.' }),
+rankRows: NAMES.map((n, i) => ({ ...badgeOf(i), fade: i > rank ? 0.6 : 1, name: (i + 1) + '. ' + n, when: AT[i] === 0 ? 'Start' : AT[i] === 1825 ? '5 years' : 'Day ' + AT[i], bg: i === rank ? 'var(--acc)' : 'var(--card)', color: i === rank ? 'var(--bg)' : i < rank ? 'var(--ink)' : 'var(--mute)' }))
+};
+}
+}
+</script>
+<script>
+// Saving data + real phone features. Falls back to the preview screens in a normal browser.
+const plugins = (window.Capacitor && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins) || null;
+const HOST = 'family.adguard-dns.com';
+const STORE = 'pause-data';
+const KEEP = ['start', 'firstStart', 'relapses', 'rank', 'allowed', 'lang', 'theme', 'dial', 'daily', 'remindAt', 'discreet', 'pin', 'motion', 'dnsText'];
+
+class App extends Component {
+  constructor() {
+    super();
+    try { Object.assign(this.state, JSON.parse(localStorage.getItem(STORE)) || {}); } catch (e) {}
+    this.synced = '';
+  }
+
+  componentDidMount() {
+    super.componentDidMount();
+    clearTimeout(this.intro);
+    this.intro = setTimeout(() => this.open(), 2800);
+    if (plugins) {
+      plugins.App.addListener('appStateChange', ({ isActive }) => {
+        if (!isActive) { if (this.state.pin.length === 4 && this.state.start) this.setState({ screen: 'locked', entry: '' }); return; }
+        this.update();
+        this.checkDns();
+      });
+    }
+  }
+
+  // first screen after the intro
+  async open() {
+    const s = this.state;
+    if (!s.start) return this.setState({ screen: 'rules' });
+    this.update();
+    this.setState({ screen: s.pin.length === 4 ? 'locked' : 'home' });
+    this.checkDns();
+  }
+
+  async dnsOn() {
+    if (!plugins) return this.state.dnsText.trim().toLowerCase() === HOST;
+    const r = await plugins.PrivateDns.status();
+    return !r.supported || (r.host || '').toLowerCase() === HOST; // Android 8 and older cannot do this
+  }
+
+  async notificationsOn() {
+    return (await plugins.LocalNotifications.checkPermissions()).display === 'granted';
+  }
+
+  // the gates: notifications first, then protection
+  async checkDns() {
+    const s = this.state;
+    if (['splash', 'rules', 'permission', 'locked'].includes(s.screen)) return;
+    if (plugins) {
+      const allowed = await this.notificationsOn();
+      if (!allowed) return this.setState({ allowed, screen: 'notifyGate' });
+      if (!s.allowed || s.screen === 'notifyGate') this.setState({ allowed, screen: s.screen === 'notifyGate' ? (s.start ? 'home' : 'dns') : s.screen });
+    }
+    const on = await this.dnsOn();
+    if (!on) this.setState({ screen: 'dns' });
+    else if (s.screen === 'dns') this.setState({ screen: s.start ? 'home' : 'setup', dnsStatus: '' });
+  }
+
+  async askNotifications() {
+    await plugins.LocalNotifications.requestPermissions();
+    const allowed = await this.notificationsOn();
+    this.setState({ allowed, screen: allowed ? (this.state.start ? 'home' : 'dns') : 'notifyGate' });
+    if (allowed) this.checkDns();
+    return allowed;
+  }
+
+  async turnOnNotifications() {
+    // Android stops showing the popup after it was refused, so open the app's settings instead
+    if (!(await this.askNotifications())) await plugins.PrivateDns.openNotificationSettings();
+  }
+
+  async testNotification() {
+    await plugins.LocalNotifications.schedule({ notifications: [{ id: 2, title: 'Pause', body: 'Notifications are working.', schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] });
+  }
+
+  // runs after every change: save, and re-plan notifications when needed
+  changed() {
+    const s = this.state;
+    try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(KEEP.map((k) => [k, s[k]])))); } catch (e) {}
+    const mark = JSON.stringify([s.start, s.allowed, s.discreet, s.daily, s.remindAt]);
+    if (plugins && mark !== this.synced) { this.synced = mark; this.queue = (this.queue || Promise.resolve()).then(() => this.plan()).catch(console.error); }
+  }
+
+  async plan() {
+    const s = this.state;
+    const pending = await plugins.LocalNotifications.getPending();
+    if (pending.notifications.length) await plugins.LocalNotifications.cancel({ notifications: pending.notifications.map((n) => ({ id: n.id })) });
+    if (!s.allowed) return;
+    const title = s.discreet ? 'Reminder' : 'Pause';
+    const list = [];
+    AT.forEach((day, i) => {
+      const at = new Date(s.start + day * DAY);
+      if (s.start && at > new Date()) list.push({ id: 100 + i, title, body: s.discreet ? 'You have a new update.' : 'New rank unlocked: ' + NAMES[i], schedule: { at, allowWhileIdle: true } });
+    });
+    if (s.daily) {
+      const [hour, minute] = s.remindAt.split(':').map(Number);
+      list.push({ id: 1, title, body: s.discreet ? 'Time to check in.' : 'How was your day? Check your streak.', schedule: { on: { hour, minute }, allowWhileIdle: true } });
+    }
+    if (list.length) await plugins.LocalNotifications.schedule({ notifications: list });
+  }
+
+  renderVals() {
+    const v = super.renderVals();
+    if (!plugins) return v;
+    const s = this.state;
+    return {
+      ...v,
+      isPhone: true,
+      isNotifyGate: s.screen === 'notifyGate',
+      allow: () => this.askNotifications(),
+      deny: () => this.setState({ screen: 'notifyGate' }),
+      turnOn: () => this.turnOnNotifications(),
+      toggleNotify: () => plugins.PrivateDns.openNotificationSettings(),
+      testNotification: () => this.testNotification(),
+      openBattery: () => plugins.PrivateDns.openBatterySettings(),
+      openDnsSettings: () => plugins.PrivateDns.openSettings()
+    };
+  }
+
+  // on the phone, "Download image" opens the share sheet with the picture (save or send)
+  async saveImage(url) {
+    const file = await plugins.Filesystem.writeFile({ path: 'pause-achievement.png', data: url.split(',')[1], directory: 'CACHE' });
+    await plugins.Share.share({ title: 'My Pause progress', files: [file.uri] });
+  }
+}
+</script>
+<script>mount(new App(), document.getElementById('screens'), document.getElementById('root'));</script>
+</body>
+</html>
